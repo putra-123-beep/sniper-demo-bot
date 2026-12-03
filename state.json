@@ -1,16 +1,16 @@
 {
- "updated_at_utc": "2026-12-03T19:49:30.623081+00:00",
- "updated_at_wib": "2026-12-04 02:49 WIB",
+ "updated_at_utc": "2026-12-03T19:51:31.521188+00:00",
+ "updated_at_wib": "2026-12-04 02:51 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
- "demo_balance_sol": 0.288,
+ "demo_balance_sol": 0.261,
  "tally_total": {
   "wins": 2,
-  "losses": 3,
-  "n": 5,
-  "win_rate": 0.4,
-  "ev_pct": -7.0,
-  "open": 1
+  "losses": 4,
+  "n": 6,
+  "win_rate": 0.3333333333333333,
+  "ev_pct": -10.333333333333334,
+  "open": 0
  },
  "tally_by_variant": {
   "sniper": {
@@ -23,11 +23,11 @@
   },
   "g1": {
    "wins": 1,
-   "losses": 2,
-   "n": 3,
-   "win_rate": 0.3333333333333333,
-   "ev_pct": -10.333333333333334,
-   "open": 1
+   "losses": 3,
+   "n": 4,
+   "win_rate": 0.25,
+   "ev_pct": -14.5,
+   "open": 0
   },
   "nabrak": {
    "wins": 0,
@@ -38,31 +38,7 @@
    "open": 0
   }
  },
- "positions_open": [
-  {
-   "id": "S-20261204-03",
-   "coin": "QAI / SOL",
-   "variant": "g1",
-   "status": "open",
-   "outcome": null,
-   "size_sol": 0.1,
-   "entry": 0.0004816,
-   "tp": 0.000602,
-   "sl": 0.0003612,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
-   "recorded_at_wib": "2026-12-04 02:29 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
-   "mint": "78G4QaB9UJedwwYuvdVYU3NwPzNxSz95jdw7ZZzopump",
-   "pool": "94mpS8wbiNrUT75kRo2t3cmPzPJcs86KS6EjerfEqCrh",
-   "liq": 48492.82,
-   "fdv": 481657.0,
-   "vol24": 903223.31,
-   "top1": 1.5484255170514123,
-   "top10": 14.99682716339011
-  }
- ],
+ "positions_open": [],
  "trades": [
   {
    "id": "S-20261203-01",
@@ -183,17 +159,17 @@
    "id": "S-20261204-03",
    "coin": "QAI / SOL",
    "variant": "g1",
-   "status": "open",
-   "outcome": null,
+   "status": "lost",
+   "outcome": "loss",
    "size_sol": 0.1,
    "entry": 0.0004816,
    "tp": 0.000602,
    "sl": 0.0003612,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
+   "pnl_sol_demo": -0.027,
+   "realized_return_pct": -27.0,
    "recorded_at_wib": "2026-12-04 02:29 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
+   "resolved_at_utc": "2026-12-03T19:51:31.510022+00:00",
+   "resolve_reason": "SL kena dulu",
    "mint": "78G4QaB9UJedwwYuvdVYU3NwPzNxSz95jdw7ZZzopump",
    "pool": "94mpS8wbiNrUT75kRo2t3cmPzPJcs86KS6EjerfEqCrh",
    "liq": 48492.82,

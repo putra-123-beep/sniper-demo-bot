@@ -1,0 +1,67 @@
+{
+ "updated_at_utc": "2026-12-03T14:20:29.609717+00:00",
+ "updated_at_wib": "2026-12-03 21:20 WIB",
+ "mode": "DEMO",
+ "demo_capital_sol": 0.3,
+ "demo_balance_sol": 0.346,
+ "tally_total": {
+  "wins": 1,
+  "losses": 0,
+  "n": 1,
+  "win_rate": 1.0,
+  "ev_pct": 23.0,
+  "open": 0
+ },
+ "tally_by_variant": {
+  "sniper": {
+   "wins": 1,
+   "losses": 0,
+   "n": 1,
+   "win_rate": 1.0,
+   "ev_pct": 23.0,
+   "open": 0
+  },
+  "g1": {
+   "wins": 0,
+   "losses": 0,
+   "n": 0,
+   "win_rate": null,
+   "ev_pct": null,
+   "open": 0
+  },
+  "nabrak": {
+   "wins": 0,
+   "losses": 0,
+   "n": 0,
+   "win_rate": null,
+   "ev_pct": null,
+   "open": 0
+  }
+ },
+ "positions_open": [],
+ "trades": [
+  {
+   "id": "S-20261203-01",
+   "coin": "MARS / SOL",
+   "variant": "sniper",
+   "status": "won",
+   "outcome": "win",
+   "size_sol": 0.2,
+   "entry": 0.0009171,
+   "tp": 0.001146375,
+   "sl": 0.000687825,
+   "pnl_sol_demo": 0.046,
+   "realized_return_pct": 23.0,
+   "recorded_at_wib": "2026-12-03 19:38 WIB",
+   "resolved_at_utc": "2026-12-03T14:01:12.726511+00:00",
+   "resolve_reason": "TP kena dulu",
+   "mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
+   "pool": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R",
+   "liq": 67838.21,
+   "fdv": 917154.0,
+   "vol24": 2036244.4,
+   "top1": 1.7494210643497754,
+   "top10": 16.88383874495273
+  }
+ ]
+}

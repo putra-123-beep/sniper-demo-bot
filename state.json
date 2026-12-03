@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-03T20:27:32.277773+00:00",
- "updated_at_wib": "2026-12-04 03:27 WIB",
+ "updated_at_utc": "2026-12-03T20:30:20.844251+00:00",
+ "updated_at_wib": "2026-12-04 03:30 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.261,
@@ -10,7 +10,7 @@
   "n": 6,
   "win_rate": 0.3333333333333333,
   "ev_pct": -10.333333333333334,
-  "open": 1
+  "open": 2
  },
  "tally_by_variant": {
   "sniper": {
@@ -27,7 +27,7 @@
    "n": 4,
    "win_rate": 0.25,
    "ev_pct": -14.5,
-   "open": 0
+   "open": 1
   },
   "nabrak": {
    "wins": 0,
@@ -61,6 +61,29 @@
    "vol24": 553212.28,
    "top1": 3.590958573511975,
    "top10": 18.5375588881944
+  },
+  {
+   "id": "S-20261204-05",
+   "coin": "QEPE / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0003971,
+   "tp": 0.000496375,
+   "sl": 0.000297825,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 03:29 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
+   "pool": "HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN",
+   "liq": 43736.97,
+   "fdv": 397140.0,
+   "vol24": 573056.94,
+   "top1": 5.502044324430326,
+   "top10": 22.869126896305605
   }
  ],
  "trades": [
@@ -224,6 +247,29 @@
    "vol24": 553212.28,
    "top1": 3.590958573511975,
    "top10": 18.5375588881944
+  },
+  {
+   "id": "S-20261204-05",
+   "coin": "QEPE / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0003971,
+   "tp": 0.000496375,
+   "sl": 0.000297825,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 03:29 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
+   "pool": "HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN",
+   "liq": 43736.97,
+   "fdv": 397140.0,
+   "vol24": 573056.94,
+   "top1": 5.502044324430326,
+   "top10": 22.869126896305605
   }
  ]
 }

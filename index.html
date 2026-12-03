@@ -243,7 +243,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
   <!-- LIVE BAR -->
   <div class="livebar" role="status" aria-label="Status web aktif">
     <div class="live-title"><span class="pulse" aria-hidden="true"></span> WEB AKTIF — LIVE</div>
-    <div class="live-meta">Jam WIB sekarang: <b id="liveClock">—</b> • Harga MARS dicek ulang otomatis tiap <b>60 detik</b> (berikutnya <b id="countdown">60</b> dtk) • Terakhir dicek: <b id="lastChecked">baru dibuka…</b></div>
+    <div class="live-meta">Jam WIB sekarang: <b id="liveClock">—</b> • Trade MARS sudah tutup (TP kena 21:01 WIB) • Harga MARS masih dicek tiap <b>60 detik</b> buat referensi (berikutnya <b id="countdown">60</b> dtk) • Terakhir dicek: <b id="lastChecked">baru dibuka…</b></div>
     <button class="btn-refresh" id="btnRefresh" type="button">↻ Cek Sekarang</button>
   </div>
 
@@ -252,19 +252,19 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     <div class="hero-grid">
       <div>
         <div class="hero-label">Total Ekuitas Demo</div>
-        <div class="hero-equity">0,300 <small>SOL</small></div>
-        <p class="hero-sub">Modal awal demo 0,3 SOL. Sekarang 0,2 SOL di posisi terbuka (MARS — trade pertama, aturan lama, nggak diubah) dan 0,1 SOL standby. Entry baru jalan pakai gameplay G1 + Nabrak: 0,1 SOL per trade, maks 3 posisi barengan, maks 10 entry per 24 jam. Belum ada profit / loss yang terkunci.</p>
+        <div class="hero-equity">0,346 <small>SOL</small></div>
+        <p class="hero-sub">Modal awal demo 0,3 SOL. Trade #1 MARS sudah tutup 21:01 WIB — TP kena, realized +23,0% = +0,046 SOL (DEMO). Saldo demo sekarang 0,346 SOL, semuanya standby, belum ada posisi terbuka. Entry baru jalan pakai gameplay G1 + Nabrak: 0,1 SOL per trade, maks 3 posisi barengan, maks 10 entry per 24 jam.</p>
         <div class="snapshot">
-          <span>📍 Halaman live:</span> <strong id="lastUpdated">baru dibuka…</strong> <span>— halaman ini narik harga MARS terbaru dari DexScreener tiap 60 detik, jadi bisa lo cek tiap menit. Angka demo (saldo, posisi, tally) diperbarui tiap ada laporan trade baru.</span>
+          <span>📍 Halaman live:</span> <strong id="lastUpdated">baru dibuka…</strong> <span>— harga MARS masih ditarik dari DexScreener tiap 60 detik buat referensi. Angka demo (saldo, posisi, tally) diperbarui tiap ada laporan trade baru.</span>
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><span>Posisi Terbuka</span><b>1 / 3 max</b></div>
+        <div class="hstat"><span>Posisi Terbuka</span><b>0 / 3 max</b></div>
         <div class="hstat"><span>Entry Baru / Trade</span><b>0,1 SOL</b></div>
         <div class="hstat"><span>Take Profit</span><b style="color:#7dffc4">+25%</b></div>
         <div class="hstat"><span>Stop Loss</span><b style="color:#ffb3ab">−25%</b></div>
-        <div class="hstat"><span>Menang — Kalah</span><b>0 — 0</b></div>
-        <div class="hstat"><span>PnL Terkunci</span><b>0,000 SOL</b></div>
+        <div class="hstat"><span>Menang — Kalah</span><b>1 — 0</b></div>
+        <div class="hstat"><span>PnL Terkunci (DEMO)</span><b style="color:#7dffc4">+0,046 SOL</b></div>
       </div>
     </div>
   </section>
@@ -274,17 +274,17 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     <section class="card" aria-label="Posisi terbuka">
       <div class="pos-head">
         <div>
-          <h2>Posisi Terbuka Sekarang</h2>
-          <h3 style="margin-top:6px">1 dari 3 slot keisi</h3>
+          <h2>Posisi Terakhir — Sudah Tutup</h2>
+          <h3 style="margin-top:6px">0 dari 3 slot keisi — semua kosong</h3>
         </div>
-        <span class="status-pill">● OPEN — NUNGGU TP / SL</span>
+        <span class="status-pill" style="background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb, var(--green) 25%, transparent)">✓ WON — TP KENA 21:01 WIB</span>
       </div>
 
       <div style="margin-top:16px" class="token">
         <div class="avatar">M</div>
         <div>
           <div style="font-weight:700;font-size:18px;line-height:1">MARS</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:3px">Trade demo #1 • Dibuka sebelum upgrade gameplay (aturan lama) — tetap dipegang apa adanya sampai kena TP / SL</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px">Trade demo #1 (DEMO) • Dibuka sebelum upgrade gameplay (aturan lama) • Tutup 21:01 WIB — TP +25% kena, realized +23,0% setelah fee</div>
         </div>
         <div style="margin-left:auto;text-align:right">
           <div class="mono" style="font-weight:700;font-size:16px">0,2 SOL</div>
@@ -294,34 +294,38 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
 
       <div class="kv">
         <div><span>Entry</span><b>0,2 SOL</b></div>
-        <div><span>Target TP</span><b style="color:var(--green)">+25%</b></div>
-        <div><span>Batas SL</span><b style="color:var(--red)">−25%</b></div>
+        <div><span>Hasil (DEMO)</span><b style="color:var(--green)">+23,0%</b></div>
+        <div><span>PnL (DEMO)</span><b style="color:var(--green)">+0,046 SOL</b></div>
       </div>
 
       <div class="liveprice" aria-label="Harga MARS live dari DexScreener">
-        <div class="liveprice-head"><b>💹 Harga MARS — Live dari DexScreener</b><span id="fetchStatus">menarik data…</span></div>
+        <div class="liveprice-head"><b>💹 Harga MARS — Live dari DexScreener (referensi)</b><span id="fetchStatus">menarik data…</span></div>
         <div class="price-grid">
           <div><span>Harga Sekarang</span><b id="marsPrice">…</b></div>
           <div><span>Perubahan 24 Jam</span><b id="marsChange">…</b></div>
           <div><span>Likuiditas</span><b id="marsLiq">…</b></div>
           <div><span>Volume 24 Jam</span><b id="marsVol">…</b></div>
         </div>
-        <p class="note" id="marsNote">Lagi narik harga terbaru… Pair yang ditampilin: MARS di Solana dengan likuiditas paling besar di DexScreener. <span id="marsLinkWrap" style="display:none">• <a id="marsLink" href="#" target="_blank" rel="noopener">Lihat pair-nya di DexScreener ↗</a></span></p>
+        <p class="note" id="marsNote">Trade MARS sudah tutup 21:01 WIB (TP kena). Harga di bawah ini masih ditarik live buat referensi — pair yang ditampilin: MARS di Solana dengan likuiditas paling besar di DexScreener. <span id="marsLinkWrap" style="display:none">• <a id="marsLink" href="#" target="_blank" rel="noopener">Lihat pair-nya di DexScreener ↗</a></span></p>
       </div>
 
       <div class="range" aria-label="Rentang TP SL">
         <div class="range-labels"><span>SL <b>−25%</b></span><span><b>ENTRY</b> • 0%</span><span>TP <b>+25%</b></span></div>
         <div class="track"><div class="track-fill"></div><div class="marker"></div></div>
-        <p class="range-note">Posisi ditutup otomatis kalau harga nyentuh <b>+25%</b> (ambil untung) atau <b>−25%</b> (potong rugi). Belum ada hasil sampai salah satu kena — makanya tally masih 0-0.</p>
+        <p class="range-note">Posisi ini sudah tutup: harga nyentuh TP <b>+25%</b> di 21:01 WIB — realized <b>+23,0%</b> (net setelah fee 2%, DEMO). Win rate 100% masih dari 1 trade (n=1), jadi belum bisa disimpulin apa-apa — bar lolos tetap n≥30.</p>
       </div>
 
       <div class="tally">
         <div><span>Total Trade</span><b>1</b></div>
-        <div><span>Menang</span><b style="color:var(--green)">0</b></div>
+        <div><span>Menang</span><b style="color:var(--green)">1</b></div>
         <div><span>Kalah</span><b style="color:var(--red)">0</b></div>
-        <div><span>Win Rate</span><b>—</b></div>
+        <div><span>Win Rate</span><b>100% (n=1)</b></div>
       </div>
 
+      <div class="slot">
+        <div class="avatar">+</div>
+        <div><b style="color:var(--text)">Slot 1 — kosong</b><br>MARS #1 sudah tutup 21:01 WIB (TP kena). Slot ini nunggu entry baru 0,1 SOL.</div>
+      </div>
       <div class="slot">
         <div class="avatar">+</div>
         <div><b style="color:var(--text)">Slot 2 — kosong</b><br>Bot lagi scan tiap 15 menit. Entry berikutnya 0,1 SOL begitu ada setup G1 atau momentum Nabrak yang lolos filter.</div>
@@ -389,11 +393,11 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         <div class="trade-row">
           <div class="trade-left">
             <div class="avatar">M</div>
-            <div class="trade-meta"><b>MARS — Trade #1</b><p>Entry 0,2 SOL • Aturan lama (sebelum G1 / Nabrak) • TP +25% / SL −25%</p></div>
+            <div class="trade-meta"><b>MARS — Trade #1</b><p>Entry 0,2 SOL • Aturan lama (sebelum G1 / Nabrak) • TP +25% / SL −25% • Tutup 21:01 WIB</p></div>
           </div>
-          <div class="trade-right"><span class="open-tag">OPEN</span><p style="margin-top:6px">PnL: —</p></div>
+          <div class="trade-right"><span class="open-tag" style="color:var(--green);background:var(--green-soft)">✓ WON</span><p style="margin-top:6px">PnL (DEMO): <b style="color:var(--green)">+0,046 SOL</b></p></div>
         </div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Belum ada trade yang tutup. Begitu MARS kena TP atau SL, hasilnya muncul di sini lengkap sama PnL-nya dalam SOL — menang / kalah ditulis apa adanya.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Trade #1 MARS tutup 21:01 WIB — TP +25% kena, realized +23,0% = +0,046 SOL (DEMO). Entry $0,0009171 • TP $0,00114638 • SL $0,00068783. Saldo demo 0,3 → 0,346 SOL. Tally 1W/0L (n=1 — masih jauh dari bar n≥30).</p>
       </div>
 
       <div class="clockbar">
@@ -425,6 +429,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       <section class="card" aria-label="Log aktivitas">
         <h2>Log Terakhir</h2>
         <div class="log">
+          <div class="log-item"><span class="log-time">21:01 WIB</span><p><b>Trade #1 MARS TUTUP — WON.</b> TP +25% kena, realized +23,0% = +0,046 SOL (DEMO). Saldo demo 0,3 → 0,346 SOL. Tally 1W/0L (n=1). Tidak ada posisi open — bot lanjut scan tiap 15 menit.</p></div>
           <div class="log-item"><span class="log-time">20:23 WIB</span><p><b>Upgrade gameplay aktif.</b> Entry sekarang pakai G1 (S/R + reversal + FVG, target pola winrate &gt; 65%) + Nabrak (momentum). Entry baru 0,1 SOL/trade, maks 3 posisi barengan, maks 10 entry/24 jam, tally dihitung per mode. Posisi MARS yang sudah open tidak diubah.</p></div>
           <div class="log-item"><span class="log-time">19:51 WIB</span><p><b>Halaman pantau ini dibuat.</b> Posisi MARS masih open, tally 0-0.</p></div>
           <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Trade #1 dibuka — MARS.</b> Entry 0,2 SOL, TP +25% SL −25% terpasang.</p></div>
@@ -448,15 +453,15 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
 <div class="widget-view" aria-label="Widget Sniper Demo Bot">
   <div class="widget-card">
     <h2>🤖 Sniper Demo • DEMO</h2>
-    <div class="widget-equity">0,300 SOL</div>
-    <div style="font-size:12px;opacity:.75">Ekuitas demo • Modal awal 0,3 SOL</div>
-    <div class="widget-row"><span>Posisi terbuka</span><b>MARS 0,2 SOL</b></div>
-    <div class="widget-row widget-extra"><span>Slot posisi</span><b>1 dari 3 keisi</b></div>
+    <div class="widget-equity">0,346 SOL</div>
+    <div style="font-size:12px;opacity:.75">Ekuitas demo • Modal awal 0,3 SOL • MARS WON +0,046 (DEMO)</div>
+    <div class="widget-row"><span>Posisi terbuka</span><b>— (tidak ada)</b></div>
+    <div class="widget-row widget-extra"><span>Slot posisi</span><b>0 dari 3 keisi</b></div>
     <div class="widget-row widget-extra"><span>Gameplay</span><b>G1 + Nabrak</b></div>
     <div class="widget-row widget-extra"><span>Entry baru</span><b>0,1 SOL • maks 10/24 jam</b></div>
     <div class="widget-row widget-extra"><span>TP / SL</span><b>+25% / −25%</b></div>
-    <div class="widget-row widget-extra"><span>Tally</span><b>0W — 0L • target WR &gt;65%</b></div>
-    <div class="widget-row"><span>Status</span><b style="color:var(--green)">● LIVE • OPEN</b></div>
+    <div class="widget-row widget-extra"><span>Tally</span><b>1W — 0L (n=1) • target WR &gt;65%</b></div>
+    <div class="widget-row"><span>Status</span><b style="color:var(--green)">● LIVE • 0 OPEN</b></div>
   </div>
 </div>
 

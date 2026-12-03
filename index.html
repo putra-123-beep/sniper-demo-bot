@@ -185,6 +185,23 @@ button,[role="button"]{min-height:44px}
 .liveprice p.note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
 .liveprice a{font-weight:600;text-decoration:underline}
 
+/* gameplay */
+.modes{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:720px){.modes{grid-template-columns:1fr 1fr}}
+.mode{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2)}
+.mode-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-tag{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:12px;padding:5px 9px;border-radius:8px;background:var(--text);color:var(--bg)}
+.mode-tag.alt{background:var(--green);color:#fff}
+.mode h4{margin:0;font-size:16px}
+.mode p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.mode ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6}
+.mode-tally{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.mode-tally b{font-family:"IBM Plex Mono",monospace;color:var(--text);font-size:13px}
+.gate{margin-top:14px;border:1px solid color-mix(in srgb, var(--green) 30%, var(--line));background:var(--green-soft);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6}
+.gate b{font-family:"IBM Plex Mono",monospace}
+.slot{display:flex;gap:10px;align-items:center;padding:12px 0 0;margin-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;line-height:1.5}
+.slot .avatar{background:var(--card2);color:var(--muted);border:1px dashed var(--line);width:38px;height:38px;border-radius:10px;font-size:15px}
+
 /* widget */
 .widget-view{display:none}
 html[data-hatch-view="widget"] .app-view{display:none}
@@ -236,14 +253,14 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       <div>
         <div class="hero-label">Total Ekuitas Demo</div>
         <div class="hero-equity">0,300 <small>SOL</small></div>
-        <p class="hero-sub">Modal awal demo 0,3 SOL. Sekarang 0,2 SOL lagi di posisi terbuka (MARS) dan 0,1 SOL standby. Belum ada profit / loss yang terkunci — trade pertama masih jalan.</p>
+        <p class="hero-sub">Modal awal demo 0,3 SOL. Sekarang 0,2 SOL di posisi terbuka (MARS — trade pertama, aturan lama, nggak diubah) dan 0,1 SOL standby. Entry baru jalan pakai gameplay G1 + Nabrak: 0,1 SOL per trade, maks 3 posisi barengan, maks 10 entry per 24 jam. Belum ada profit / loss yang terkunci.</p>
         <div class="snapshot">
           <span>📍 Halaman live:</span> <strong id="lastUpdated">baru dibuka…</strong> <span>— halaman ini narik harga MARS terbaru dari DexScreener tiap 60 detik, jadi bisa lo cek tiap menit. Angka demo (saldo, posisi, tally) diperbarui tiap ada laporan trade baru.</span>
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><span>Posisi Terbuka</span><b>1 / 1 max</b></div>
-        <div class="hstat"><span>Entry / Trade</span><b>0,2 SOL</b></div>
+        <div class="hstat"><span>Posisi Terbuka</span><b>1 / 3 max</b></div>
+        <div class="hstat"><span>Entry Baru / Trade</span><b>0,1 SOL</b></div>
         <div class="hstat"><span>Take Profit</span><b style="color:#7dffc4">+25%</b></div>
         <div class="hstat"><span>Stop Loss</span><b style="color:#ffb3ab">−25%</b></div>
         <div class="hstat"><span>Menang — Kalah</span><b>0 — 0</b></div>
@@ -258,7 +275,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       <div class="pos-head">
         <div>
           <h2>Posisi Terbuka Sekarang</h2>
-          <h3 style="margin-top:6px">Lagi megang 1 koin</h3>
+          <h3 style="margin-top:6px">1 dari 3 slot keisi</h3>
         </div>
         <span class="status-pill">● OPEN — NUNGGU TP / SL</span>
       </div>
@@ -267,7 +284,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         <div class="avatar">M</div>
         <div>
           <div style="font-weight:700;font-size:18px;line-height:1">MARS</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:3px">Trade demo #1 • Solana meme coin • via DexScreener trigger</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px">Trade demo #1 • Dibuka sebelum upgrade gameplay (aturan lama) — tetap dipegang apa adanya sampai kena TP / SL</div>
         </div>
         <div style="margin-left:auto;text-align:right">
           <div class="mono" style="font-weight:700;font-size:16px">0,2 SOL</div>
@@ -304,6 +321,15 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         <div><span>Kalah</span><b style="color:var(--red)">0</b></div>
         <div><span>Win Rate</span><b>—</b></div>
       </div>
+
+      <div class="slot">
+        <div class="avatar">+</div>
+        <div><b style="color:var(--text)">Slot 2 — kosong</b><br>Bot lagi scan tiap 15 menit. Entry berikutnya 0,1 SOL begitu ada setup G1 atau momentum Nabrak yang lolos filter.</div>
+      </div>
+      <div class="slot">
+        <div class="avatar">+</div>
+        <div><b style="color:var(--text)">Slot 3 — kosong</b><br>Maks 3 posisi barengan dan maks 10 entry per 24 jam, biar nggak cuma ngandelin 1 koin.</div>
+      </div>
     </section>
 
     <!-- HOW IT WORKS -->
@@ -315,11 +341,44 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         <li><span class="step-num">1</span><div><b>Trigger DexScreener</b><p>Bot mantau event token baru / pair baru yang muncul di DexScreener tiap 15 menit.</p></div></li>
         <li><span class="step-num">2</span><div><b>Scan likuiditas &amp; volume</b><p>Cek likuiditas cukup atau nggak, volume lagi jalan atau sepi. Yang tipis langsung skip.</p></div></li>
         <li><span class="step-num">3</span><div><b>Filter + safety check</b><p>Saring pakai filter custom dan cek anti-honeypot / rug. Gagal satu aja = nggak dibeli.</p></div></li>
-        <li><span class="step-num">4</span><div><b>Entry 0,2 SOL</b><p>Kalau lolos semua, bot buka 1 posisi aja. Nggak nambah posisi lain sampai yang ini tutup.</p></div></li>
-        <li><span class="step-num">5</span><div><b>TP / SL otomatis ±25%</b><p>Harga naik 25% = tutup untung. Turun 25% = tutup rugi. Nggak ada hold berharap.</p></div></li>
+        <li><span class="step-num">4</span><div><b>Pilih gameplay: G1 atau Nabrak</b><p>G1 nunggu setup lengkap — harga mantul di support / resistance, ada sinyal reversal, dan ada FVG di area itu. Nabrak ikut momentum: volume &amp; likuiditas meledak, bot masuk cepat. Dua-duanya tetap lewat safety check yang sama, filter nggak dilonggarkan.</p></div></li>
+        <li><span class="step-num">5</span><div><b>Entry 0,1 SOL — maks 3 posisi, 10 entry / 24 jam</b><p>Posisi dibuka kecil-kecil dan nyebar ke beberapa koin, bukan numpuk di 1 koin. Tiap mode (G1 / Nabrak) dicatat tally-nya sendiri-sendiri.</p></div></li>
+        <li><span class="step-num">6</span><div><b>TP / SL otomatis ±25%</b><p>Harga naik 25% = tutup untung. Turun 25% = tutup rugi. Nggak ada hold berharap.</p></div></li>
       </ol>
     </section>
   </div>
+
+  <!-- GAMEPLAY -->
+  <section class="card" style="margin-top:14px" aria-label="Gameplay bot">
+    <h2>Gameplay</h2>
+    <h3 style="margin-top:6px">Dua cara entry, diuji barengan</h3>
+    <p class="desc">Entry sekarang nggak asal tembak. Mode utama pakai <b style="color:var(--text)">G1</b> — cuma pola setup yang ditargetkan winrate-nya di atas 65% yang diambil. Mode kedua pilihan gue: <b style="color:var(--text)">Nabrak</b>, buat nangkep momentum yang nggak nunggu setup rapi. Tally dihitung per mode, jadi kelihatan mana yang beneran jalan.</p>
+    <div class="modes">
+      <div class="mode">
+        <div class="mode-head"><span class="mode-tag">G1</span><h4>Gameplay Satu — S/R + Reversal + FVG</h4></div>
+        <p>Entry cuma kalau tiga syarat ketemu barengan di area yang sama:</p>
+        <ul>
+          <li>Harga lagi di <b>support / resistance</b> yang jelas</li>
+          <li>Muncul <b>sinyal reversal</b> (harga nolak lanjut, mulai balik arah)</li>
+          <li>Ada <b>FVG (fair value gap)</b> yang belum keisi di area itu</li>
+        </ul>
+        <p>Setup nggak lengkap = nggak entry, biarpun koinnya lagi rame. Ini mode yang ditargetkan polanya winrate &gt; 65%.</p>
+        <div class="mode-tally"><span>Trade <b>0</b></span><span>Menang <b>0</b></span><span>Kalah <b>0</b></span><span>Win Rate <b>—</b></span></div>
+      </div>
+      <div class="mode">
+        <div class="mode-head"><span class="mode-tag alt">NABRAK</span><h4>Nabrak — Ikut Momentum</h4></div>
+        <p>Gameplay pilihan gue buat koin yang lagi meledak tapi belum sempat bikin setup G1:</p>
+        <ul>
+          <li>Token baru / pair baru dengan <b>volume &amp; likuiditas yang naik tajam</b></li>
+          <li>Bot <b>masuk cepat</b> ngikutin arah momentum, nggak nunggu pullback</li>
+          <li>Safety check tetap wajib lolos — momentum doang nggak cukup</li>
+        </ul>
+        <p>Lebih agresif dari G1, makanya ukurannya sama-sama kecil (0,1 SOL) dan tetap kena TP / SL ±25%.</p>
+        <div class="mode-tally"><span>Trade <b>0</b></span><span>Menang <b>0</b></span><span>Kalah <b>0</b></span><span>Win Rate <b>—</b></span></div>
+      </div>
+    </div>
+    <div class="gate">🎯 <b>Gerbang ke live:</b> satu mode baru dianggap lolos kalau dari minimal <b>30 trade</b> demo winrate-nya tetap <b>&gt; 65%</b> dan EV-nya positif — plus persetujuan lo. Di bawah itu, tetap demo. MARS (trade #1) dibuka sebelum dua mode ini ada, jadi nggak dihitung ke tally G1 / Nabrak.</div>
+  </section>
 
   <div class="grid2">
     <!-- HISTORY -->
@@ -330,7 +389,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         <div class="trade-row">
           <div class="trade-left">
             <div class="avatar">M</div>
-            <div class="trade-meta"><b>MARS — Trade #1</b><p>Entry 0,2 SOL • TP +25% / SL −25%</p></div>
+            <div class="trade-meta"><b>MARS — Trade #1</b><p>Entry 0,2 SOL • Aturan lama (sebelum G1 / Nabrak) • TP +25% / SL −25%</p></div>
           </div>
           <div class="trade-right"><span class="open-tag">OPEN</span><p style="margin-top:6px">PnL: —</p></div>
         </div>
@@ -350,18 +409,23 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         <h3 style="margin-top:6px">Biar kita nemu pas-nya</h3>
         <div class="rules">
           <div><span>Modal Demo</span><b>0,3 SOL</b></div>
-          <div><span>Entry</span><b>0,2 SOL / trade</b></div>
-          <div><span>Max Posisi</span><b>1 posisi aja</b></div>
+          <div><span>Entry Baru</span><b>0,1 SOL / trade</b></div>
+          <div><span>Max Posisi</span><b>3 barengan</b></div>
+          <div><span>Max Entry</span><b>10 / 24 jam</b></div>
+          <div><span>Gameplay</span><b>G1 (S/R + reversal + FVG) + Nabrak (momentum)</b></div>
+          <div><span>Target Pola</span><b>Winrate &gt; 65%</b></div>
           <div><span>TP / SL</span><b>+25% / −25%</b></div>
           <div><span>Interval Scan</span><b>Tiap 15 menit</b></div>
           <div><span>Mode</span><b>DEMO — label demo di semua laporan</b></div>
+          <div><span>Safety Filter</span><b>Tetap ketat — nggak dilonggarkan</b></div>
         </div>
-        <p class="desc" style="margin-top:12px">Tujuannya bukan pamer profit — tapi nguji gameplay: entry-nya pas atau nggak, filter-nya terlalu ketat / longgar, TP/SL 25% cocok atau nggak. Kalau pola bagusnya udah ketemu dan hasil demonya konsisten, baru ngomongin live.</p>
+        <p class="desc" style="margin-top:12px">Tujuannya bukan pamer profit — tapi nguji gameplay: entry G1-nya pas atau nggak, Nabrak kebablasan atau nggak, filter-nya terlalu ketat / longgar, TP/SL 25% cocok atau nggak. Mode yang lolos bar (winrate &gt; 65%, minimal 30 trade, EV positif) baru boleh diomongin buat live.</p>
       </section>
 
       <section class="card" aria-label="Log aktivitas">
         <h2>Log Terakhir</h2>
         <div class="log">
+          <div class="log-item"><span class="log-time">20:23 WIB</span><p><b>Upgrade gameplay aktif.</b> Entry sekarang pakai G1 (S/R + reversal + FVG, target pola winrate &gt; 65%) + Nabrak (momentum). Entry baru 0,1 SOL/trade, maks 3 posisi barengan, maks 10 entry/24 jam, tally dihitung per mode. Posisi MARS yang sudah open tidak diubah.</p></div>
           <div class="log-item"><span class="log-time">19:51 WIB</span><p><b>Halaman pantau ini dibuat.</b> Posisi MARS masih open, tally 0-0.</p></div>
           <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Trade #1 dibuka — MARS.</b> Entry 0,2 SOL, TP +25% SL −25% terpasang.</p></div>
           <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Bot demo mulai jalan.</b> Modal 0,3 SOL disiapkan, scan tiap 15 menit aktif.</p></div>
@@ -375,7 +439,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     <p><b>Ini DEMO.</b> <span>Angka SOL di halaman ini adalah modal demo buat nguji strategi — bukan profit beneran dan bukan duit asli yang lagi dipertaruhkan. Koin dan harganya beneran (dari market Solana) biar simulasinya kerasa asli, tapi semua hasil wajib dibaca sebagai hasil demo. Bukan saran finansial — DYOR.</span></p>
   </div>
 
-  <p style="text-align:center;font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.6">Sniper Demo Bot • Solana • DexScreener trigger • Tanpa Jupiter • Paper / demo dulu, live belakangan kalau lolos uji</p>
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.6">Sniper Demo Bot • Solana • DexScreener trigger • Gameplay G1 + Nabrak • Tanpa Jupiter • Paper / demo dulu, live belakangan kalau lolos uji</p>
 
 </div>
 </div>
@@ -386,9 +450,12 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     <h2>🤖 Sniper Demo • DEMO</h2>
     <div class="widget-equity">0,300 SOL</div>
     <div style="font-size:12px;opacity:.75">Ekuitas demo • Modal awal 0,3 SOL</div>
-    <div class="widget-row"><span>Posisi terbuka</span><b>MARS • 0,2 SOL</b></div>
+    <div class="widget-row"><span>Posisi terbuka</span><b>MARS 0,2 SOL</b></div>
+    <div class="widget-row widget-extra"><span>Slot posisi</span><b>1 dari 3 keisi</b></div>
+    <div class="widget-row widget-extra"><span>Gameplay</span><b>G1 + Nabrak</b></div>
+    <div class="widget-row widget-extra"><span>Entry baru</span><b>0,1 SOL • maks 10/24 jam</b></div>
     <div class="widget-row widget-extra"><span>TP / SL</span><b>+25% / −25%</b></div>
-    <div class="widget-row widget-extra"><span>Tally</span><b>0W — 0L</b></div>
+    <div class="widget-row widget-extra"><span>Tally</span><b>0W — 0L • target WR &gt;65%</b></div>
     <div class="widget-row"><span>Status</span><b style="color:var(--green)">● LIVE • OPEN</b></div>
   </div>
 </div>

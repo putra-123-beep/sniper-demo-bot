@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-03T18:43:27.603461+00:00",
- "updated_at_wib": "2026-12-04 01:43 WIB",
+ "updated_at_utc": "2026-12-03T18:44:48.144658+00:00",
+ "updated_at_wib": "2026-12-04 01:44 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.342,
@@ -10,7 +10,7 @@
   "n": 3,
   "win_rate": 0.6666666666666666,
   "ev_pct": 6.333333333333333,
-  "open": 0
+  "open": 1
  },
  "tally_by_variant": {
   "sniper": {
@@ -27,7 +27,7 @@
    "n": 1,
    "win_rate": 1.0,
    "ev_pct": 23.0,
-   "open": 0
+   "open": 1
   },
   "nabrak": {
    "wins": 0,
@@ -38,7 +38,31 @@
    "open": 0
   }
  },
- "positions_open": [],
+ "positions_open": [
+  {
+   "id": "S-20261204-01",
+   "coin": "QEPE / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0001381,
+   "tp": 0.00017262499999999998,
+   "sl": 0.000103575,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 01:44 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "81wWEc8p5GhyRb8fomEkXtG5tHjG6PRyF67PfDfxpump",
+   "pool": "5bLQR5gjvh7WicvNFCMjTimWSQxZ2E4ZotNscku8YWJa",
+   "liq": 25687.7,
+   "fdv": 138167.0,
+   "vol24": 964575.95,
+   "top1": 1.4051232108385252,
+   "top10": 13.775500620654332
+  }
+ ],
  "trades": [
   {
    "id": "S-20261203-01",
@@ -108,6 +132,29 @@
    "vol24": 609703.46,
    "top1": 6.06792374637453,
    "top10": 27.80976685170316
+  },
+  {
+   "id": "S-20261204-01",
+   "coin": "QEPE / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0001381,
+   "tp": 0.00017262499999999998,
+   "sl": 0.000103575,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 01:44 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "81wWEc8p5GhyRb8fomEkXtG5tHjG6PRyF67PfDfxpump",
+   "pool": "5bLQR5gjvh7WicvNFCMjTimWSQxZ2E4ZotNscku8YWJa",
+   "liq": 25687.7,
+   "fdv": 138167.0,
+   "vol24": 964575.95,
+   "top1": 1.4051232108385252,
+   "top10": 13.775500620654332
   }
  ]
 }

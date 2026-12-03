@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-03T22:08:16.554339+00:00",
+ "updated_at_utc": "2026-12-03T22:08:43.663666+00:00",
  "updated_at_wib": "2026-12-04 05:08 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
@@ -10,7 +10,7 @@
   "n": 0,
   "win_rate": null,
   "ev_pct": null,
-  "open": 1
+  "open": 0
  },
  "tally_by_variant": {
   "sniper": {
@@ -27,7 +27,7 @@
    "n": 0,
    "win_rate": null,
    "ev_pct": null,
-   "open": 1
+   "open": 0
   },
   "nabrak": {
    "wins": 0,
@@ -38,54 +38,6 @@
    "open": 0
   }
  },
- "positions_open": [
-  {
-   "id": "S-20261204-01",
-   "coin": "MARS / SOL",
-   "variant": "g1",
-   "status": "open",
-   "outcome": null,
-   "size_sol": 0.1,
-   "entry": 0.001031,
-   "tp": 0.00128875,
-   "sl": 0.0007732500000000001,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
-   "recorded_at_wib": "2026-12-04 05:05 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
-   "mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
-   "pool": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R",
-   "liq": 76386.58,
-   "fdv": 1031214.0,
-   "vol24": 2415946.84,
-   "top1": 1.7494210930452165,
-   "top10": 16.88383902189532
-  }
- ],
- "trades": [
-  {
-   "id": "S-20261204-01",
-   "coin": "MARS / SOL",
-   "variant": "g1",
-   "status": "open",
-   "outcome": null,
-   "size_sol": 0.1,
-   "entry": 0.001031,
-   "tp": 0.00128875,
-   "sl": 0.0007732500000000001,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
-   "recorded_at_wib": "2026-12-04 05:05 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
-   "mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
-   "pool": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R",
-   "liq": 76386.58,
-   "fdv": 1031214.0,
-   "vol24": 2415946.84,
-   "top1": 1.7494210930452165,
-   "top10": 16.88383902189532
-  }
- ]
+ "positions_open": [],
+ "trades": []
 }

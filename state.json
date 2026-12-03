@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-03T19:27:29.151870+00:00",
- "updated_at_wib": "2026-12-04 02:27 WIB",
+ "updated_at_utc": "2026-12-03T19:30:50.014020+00:00",
+ "updated_at_wib": "2026-12-04 02:30 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.315,
@@ -10,7 +10,7 @@
   "n": 4,
   "win_rate": 0.5,
   "ev_pct": -2.0,
-  "open": 0
+  "open": 2
  },
  "tally_by_variant": {
   "sniper": {
@@ -27,7 +27,7 @@
    "n": 2,
    "win_rate": 0.5,
    "ev_pct": -2.0,
-   "open": 0
+   "open": 2
   },
   "nabrak": {
    "wins": 0,
@@ -38,7 +38,54 @@
    "open": 0
   }
  },
- "positions_open": [],
+ "positions_open": [
+  {
+   "id": "S-20261204-02",
+   "coin": "QEPE / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0003816,
+   "tp": 0.000477,
+   "sl": 0.0002862,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 02:29 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "2MgBrmnVooswWRRZwGPBibK1NPKVZPnSkfd4oVPapump",
+   "pool": "J1XYbE1SQvKeatNpPamvv98T6DvbpdZYDjSX2mSdXbfJ",
+   "liq": 42620.74,
+   "fdv": 381640.0,
+   "vol24": 524839.1,
+   "top1": 5.632609196244598,
+   "top10": 29.266105172009848
+  },
+  {
+   "id": "S-20261204-03",
+   "coin": "QAI / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0004816,
+   "tp": 0.000602,
+   "sl": 0.0003612,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 02:29 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "78G4QaB9UJedwwYuvdVYU3NwPzNxSz95jdw7ZZzopump",
+   "pool": "94mpS8wbiNrUT75kRo2t3cmPzPJcs86KS6EjerfEqCrh",
+   "liq": 48492.82,
+   "fdv": 481657.0,
+   "vol24": 903223.31,
+   "top1": 1.5484255170514123,
+   "top10": 14.99682716339011
+  }
+ ],
  "trades": [
   {
    "id": "S-20261203-01",
@@ -131,6 +178,52 @@
    "vol24": 964575.95,
    "top1": 1.4051232108385252,
    "top10": 13.775500620654332
+  },
+  {
+   "id": "S-20261204-02",
+   "coin": "QEPE / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0003816,
+   "tp": 0.000477,
+   "sl": 0.0002862,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 02:29 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "2MgBrmnVooswWRRZwGPBibK1NPKVZPnSkfd4oVPapump",
+   "pool": "J1XYbE1SQvKeatNpPamvv98T6DvbpdZYDjSX2mSdXbfJ",
+   "liq": 42620.74,
+   "fdv": 381640.0,
+   "vol24": 524839.1,
+   "top1": 5.632609196244598,
+   "top10": 29.266105172009848
+  },
+  {
+   "id": "S-20261204-03",
+   "coin": "QAI / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0004816,
+   "tp": 0.000602,
+   "sl": 0.0003612,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 02:29 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "78G4QaB9UJedwwYuvdVYU3NwPzNxSz95jdw7ZZzopump",
+   "pool": "94mpS8wbiNrUT75kRo2t3cmPzPJcs86KS6EjerfEqCrh",
+   "liq": 48492.82,
+   "fdv": 481657.0,
+   "vol24": 903223.31,
+   "top1": 1.5484255170514123,
+   "top10": 14.99682716339011
   }
  ]
 }

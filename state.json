@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-03T20:13:26.812559+00:00",
- "updated_at_wib": "2026-12-04 03:13 WIB",
+ "updated_at_utc": "2026-12-03T20:15:44.431181+00:00",
+ "updated_at_wib": "2026-12-04 03:15 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.261,
@@ -10,7 +10,7 @@
   "n": 6,
   "win_rate": 0.3333333333333333,
   "ev_pct": -10.333333333333334,
-  "open": 0
+  "open": 1
  },
  "tally_by_variant": {
   "sniper": {
@@ -35,10 +35,34 @@
    "n": 1,
    "win_rate": 0.0,
    "ev_pct": -27.0,
-   "open": 0
+   "open": 1
   }
  },
- "positions_open": [],
+ "positions_open": [
+  {
+   "id": "S-20261204-04",
+   "coin": "PQS / SOL",
+   "variant": "nabrak",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 6.25e-05,
+   "tp": 7.8125e-05,
+   "sl": 4.6875e-05,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 03:14 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "B4vMztqxWLa43R9GiuSuMPRAUzGtVE36tXGCB7XmSTNK",
+   "pool": "9uH78g5Wfz3TvQQnBHjcJ5nn4SMoCoR18gVPdCVeCn5T",
+   "liq": 18724.37,
+   "fdv": 62501.0,
+   "vol24": 553212.28,
+   "top1": 3.590958573511975,
+   "top10": 18.5375588881944
+  }
+ ],
  "trades": [
   {
    "id": "S-20261203-01",
@@ -177,6 +201,29 @@
    "vol24": 903223.31,
    "top1": 1.5484255170514123,
    "top10": 14.99682716339011
+  },
+  {
+   "id": "S-20261204-04",
+   "coin": "PQS / SOL",
+   "variant": "nabrak",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 6.25e-05,
+   "tp": 7.8125e-05,
+   "sl": 4.6875e-05,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 03:14 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "B4vMztqxWLa43R9GiuSuMPRAUzGtVE36tXGCB7XmSTNK",
+   "pool": "9uH78g5Wfz3TvQQnBHjcJ5nn4SMoCoR18gVPdCVeCn5T",
+   "liq": 18724.37,
+   "fdv": 62501.0,
+   "vol24": 553212.28,
+   "top1": 3.590958573511975,
+   "top10": 18.5375588881944
   }
  ]
 }

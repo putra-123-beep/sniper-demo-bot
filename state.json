@@ -1,16 +1,16 @@
 {
- "updated_at_utc": "2026-12-03T17:13:30.212876+00:00",
- "updated_at_wib": "2026-12-04 00:13 WIB",
+ "updated_at_utc": "2026-12-03T17:15:30.327101+00:00",
+ "updated_at_wib": "2026-12-04 00:15 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
- "demo_balance_sol": 0.319,
+ "demo_balance_sol": 0.342,
  "tally_total": {
-  "wins": 1,
+  "wins": 2,
   "losses": 1,
-  "n": 2,
-  "win_rate": 0.5,
-  "ev_pct": -2.0,
-  "open": 1
+  "n": 3,
+  "win_rate": 0.6666666666666666,
+  "ev_pct": 6.333333333333333,
+  "open": 0
  },
  "tally_by_variant": {
   "sniper": {
@@ -22,12 +22,12 @@
    "open": 0
   },
   "g1": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
-   "n": 0,
-   "win_rate": null,
-   "ev_pct": null,
-   "open": 1
+   "n": 1,
+   "win_rate": 1.0,
+   "ev_pct": 23.0,
+   "open": 0
   },
   "nabrak": {
    "wins": 0,
@@ -38,31 +38,7 @@
    "open": 0
   }
  },
- "positions_open": [
-  {
-   "id": "S-20261203-03",
-   "coin": "QBTC / SOL",
-   "variant": "g1",
-   "status": "open",
-   "outcome": null,
-   "size_sol": 0.1,
-   "entry": 0.0003344,
-   "tp": 0.00041799999999999997,
-   "sl": 0.0002508,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
-   "recorded_at_wib": "2026-12-03 23:59 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
-   "mint": "DkFDnFWQotBeCi5nGqg4S8D2xpYYCEY1hAJTXN4kpump",
-   "pool": "9Cd36c5jFQGzqJhKFjmP8frqKTfPTK9NRun54RMq2ZhM",
-   "liq": 40272.61,
-   "fdv": 334418.0,
-   "vol24": 609703.46,
-   "top1": 6.06792374637453,
-   "top10": 27.80976685170316
-  }
- ],
+ "positions_open": [],
  "trades": [
   {
    "id": "S-20261203-01",
@@ -114,17 +90,17 @@
    "id": "S-20261203-03",
    "coin": "QBTC / SOL",
    "variant": "g1",
-   "status": "open",
-   "outcome": null,
+   "status": "won",
+   "outcome": "win",
    "size_sol": 0.1,
    "entry": 0.0003344,
    "tp": 0.00041799999999999997,
    "sl": 0.0002508,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
+   "pnl_sol_demo": 0.023,
+   "realized_return_pct": 23.0,
    "recorded_at_wib": "2026-12-03 23:59 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
+   "resolved_at_utc": "2026-12-03T17:14:30.715335+00:00",
+   "resolve_reason": "TP kena dulu",
    "mint": "DkFDnFWQotBeCi5nGqg4S8D2xpYYCEY1hAJTXN4kpump",
    "pool": "9Cd36c5jFQGzqJhKFjmP8frqKTfPTK9NRun54RMq2ZhM",
    "liq": 40272.61,

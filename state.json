@@ -1,16 +1,16 @@
 {
- "updated_at_utc": "2026-12-03T16:45:45.286424+00:00",
- "updated_at_wib": "2026-12-03 23:45 WIB",
+ "updated_at_utc": "2026-12-03T16:46:59.396539+00:00",
+ "updated_at_wib": "2026-12-03 23:46 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
- "demo_balance_sol": 0.346,
+ "demo_balance_sol": 0.319,
  "tally_total": {
   "wins": 1,
-  "losses": 0,
-  "n": 1,
-  "win_rate": 1.0,
-  "ev_pct": 23.0,
-  "open": 1
+  "losses": 1,
+  "n": 2,
+  "win_rate": 0.5,
+  "ev_pct": -2.0,
+  "open": 0
  },
  "tally_by_variant": {
   "sniper": {
@@ -31,38 +31,14 @@
   },
   "nabrak": {
    "wins": 0,
-   "losses": 0,
-   "n": 0,
-   "win_rate": null,
-   "ev_pct": null,
-   "open": 1
+   "losses": 1,
+   "n": 1,
+   "win_rate": 0.0,
+   "ev_pct": -27.0,
+   "open": 0
   }
  },
- "positions_open": [
-  {
-   "id": "S-20261203-02",
-   "coin": "LMEOW / SOL",
-   "variant": "nabrak",
-   "status": "open",
-   "outcome": null,
-   "size_sol": 0.1,
-   "entry": 0.0002055,
-   "tp": 0.000256875,
-   "sl": 0.00015412500000000002,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
-   "recorded_at_wib": "2026-12-03 22:44 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
-   "mint": "5PHwxowi88MhRLtHcVvCHBDaQK1uJhRzarrVC2PXn9LG",
-   "pool": "5ZCKPK4iH6n1MdYWj7Addg4AmEUjgZEi49Yn3EB72ren",
-   "liq": 41051.89,
-   "fdv": 205283.0,
-   "vol24": 1357781.53,
-   "top1": 3.0764857865152067,
-   "top10": 20.408645902852193
-  }
- ],
+ "positions_open": [],
  "trades": [
   {
    "id": "S-20261203-01",
@@ -91,17 +67,17 @@
    "id": "S-20261203-02",
    "coin": "LMEOW / SOL",
    "variant": "nabrak",
-   "status": "open",
-   "outcome": null,
+   "status": "lost",
+   "outcome": "loss",
    "size_sol": 0.1,
    "entry": 0.0002055,
    "tp": 0.000256875,
    "sl": 0.00015412500000000002,
-   "pnl_sol_demo": null,
-   "realized_return_pct": null,
+   "pnl_sol_demo": -0.027,
+   "realized_return_pct": -27.0,
    "recorded_at_wib": "2026-12-03 22:44 WIB",
-   "resolved_at_utc": null,
-   "resolve_reason": null,
+   "resolved_at_utc": "2026-12-03T16:46:59.384119+00:00",
+   "resolve_reason": "SL kena dulu",
    "mint": "5PHwxowi88MhRLtHcVvCHBDaQK1uJhRzarrVC2PXn9LG",
    "pool": "5ZCKPK4iH6n1MdYWj7Addg4AmEUjgZEi49Yn3EB72ren",
    "liq": 41051.89,

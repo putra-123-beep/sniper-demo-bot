@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sniper Demo Bot — Pantau</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f1; --bg2:#eef0e9; --card:#ffffff; --card2:#f8f9f6;
+  --text:#101613; --muted:#6b756e; --line:#e2e6df;
+  --green:#0a8a5a; --green-bright:#00c67c; --green-soft:#e6f7ef;
+  --amber:#b77900; --amber-soft:#fff6db;
+  --red:#c0392b; --red-soft:#fdecea;
+  --dark:#0e1512;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b100e; --bg2:#0e1512; --card:#141d18; --card2:#18221c;
+    --text:#eef4f0; --muted:#9aa8a0; --line:#243029;
+    --green:#2ee59d; --green-bright:#14f195; --green-soft:#123527;
+    --amber:#ffcc4d; --amber-soft:#2a230a;
+    --red:#ff6b5e; --red-soft:#2d1715;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+button,[role="button"]{min-height:44px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 32px}
+@media(min-width:768px){.wrap{padding:28px 24px 40px}}
+
+/* top bar */
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.dot-live{width:10px;height:10px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 6px var(--green-soft);flex-shrink:0}
+.brand h1{font-size:22px;line-height:1;margin:0;letter-spacing:-.02em;font-weight:700}
+.brand h1 span{font-weight:400;color:var(--muted)}
+.brand p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;letter-spacing:.08em;font-weight:700;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-transform:uppercase}
+.badge.demo{background:#111;color:#fff;border-color:#111}
+@media(prefers-color-scheme:dark){.badge.demo{background:#fff;color:#000;border-color:#fff}}
+.badge.scan{color:var(--green);border-color:color-mix(in srgb, var(--green) 30%, var(--line))}
+
+/* hero equity */
+.hero{background:var(--dark);color:#eafff3;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+@media(prefers-color-scheme:dark){.hero{background:#101a15;border:1px solid #243029}}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:720px){.hero-grid{grid-template-columns:1.3fr .9fr}}
+.hero-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:600}
+.hero-equity{font-family:"IBM Plex Mono",monospace;font-size:52px;line-height:1;font-weight:700;letter-spacing:-.04em;margin:8px 0 6px}
+.hero-equity small{font-size:22px;opacity:.7}
+.hero-sub{font-size:13.5px;line-height:1.5;opacity:.85;max-width:520px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.hstat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:18px}
+.hstat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.snapshot{margin-top:14px;font-size:12px;opacity:.65;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.snapshot strong{opacity:1}
+
+/* grid */
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:820px){.grid2{grid-template-columns:1.15fr .85fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;color:var(--muted);font-weight:700}
+.card h3{font-size:18px;margin:0;line-height:1.2;letter-spacing:-.01em}
+.card p.desc{color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 0 0}
+
+/* position */
+.pos-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.token{display:flex;gap:12px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800;font-family:"IBM Plex Mono",monospace;font-size:18px;flex-shrink:0}
+.status-pill{font-size:11px;font-weight:700;letter-spacing:.07em;padding:6px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 25%, transparent);white-space:nowrap}
+.kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:520px){.kv{grid-template-columns:1fr 1fr}}
+.kv div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.kv span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kv b{display:block;margin-top:4px;font-family:"IBM Plex Mono",monospace;font-size:15px}
+.range{margin-top:18px}
+.range-labels{display:flex;justify-content:space-between;font-size:11px;font-family:"IBM Plex Mono",monospace;color:var(--muted);margin-bottom:8px}
+.range-labels b{color:var(--text)}
+.track{height:10px;background:var(--line);border-radius:999px;position:relative}
+.track-fill{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--text)}
+.marker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--green);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.range-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px}
+
+/* tally */
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.tally{grid-template-columns:1fr 1fr}}
+.tally div{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:12px;text-align:left}
+.tally b{font-family:"IBM Plex Mono",monospace;font-size:22px;display:block;line-height:1}
+.tally span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* steps */
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:4px}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700;font-family:"IBM Plex Mono",monospace;flex-shrink:0;margin-top:1px}
+.steps b{font-size:14px;display:block}
+.steps p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rules div{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card)}
+.rules span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+.rules b{font-family:"IBM Plex Mono",monospace;font-size:14px;display:block;margin-top:4px;line-height:1.4}
+
+/* table -> cards on mobile */
+.table-wrap{margin-top:14px}
+.trade-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.trade-row:first-child{border-top:0}
+.trade-left{display:flex;gap:10px;align-items:center;min-width:0}
+.trade-left .avatar{width:38px;height:38px;border-radius:10px;font-size:13px}
+.trade-meta b{font-size:14px}
+.trade-meta p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.trade-right{text-align:right}
+.trade-right b{font-family:"IBM Plex Mono",monospace;font-size:14px}
+.trade-right p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.open-tag{font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-soft);padding:3px 7px;border-radius:999px}
+
+.log{margin-top:6px}
+.log-item{display:flex;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.5}
+.log-item:first-child{border-top:0}
+.log-time{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);white-space:normal;word-break:break-word;padding-top:2px;min-width:72px;max-width:82px;line-height:1.3}
+.log-item p{margin:0;color:var(--muted)}
+.log-item p b{color:var(--text)}
+
+.footer-note{margin-top:16px;background:var(--amber-soft);border:1px solid color-mix(in srgb, var(--amber) 22%, var(--line));border-radius:14px;padding:14px 16px;display:flex;gap:10px}
+.footer-note p{margin:0;font-size:13px;line-height:1.6;color:var(--text)}
+.footer-note p span{color:var(--muted)}
+
+.clockbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.clockbar p{margin:0;font-size:12px;color:var(--muted)}
+#wibClock{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--text)}
+
+/* live bar */
+.livebar{margin-bottom:14px;background:var(--green-soft);border:1px solid color-mix(in srgb, var(--green) 35%, var(--line));border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.livebar .live-title{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.pulse{width:11px;height:11px;border-radius:50%;background:var(--green-bright);flex-shrink:0}
+@media (prefers-reduced-motion: no-preference){
+  .pulse{animation:pulseAnim 1.6s ease-out infinite}
+  @keyframes pulseAnim{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--green-bright) 55%, transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+}
+.livebar .live-meta{font-size:12.5px;color:var(--muted);line-height:1.5}
+.livebar .live-meta b{color:var(--text);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.btn-refresh{margin-left:auto;background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:44px}
+.btn-refresh:active{transform:scale(.98)}
+.btn-refresh:disabled{opacity:.6;cursor:wait}
+@media(max-width:560px){.btn-refresh{margin-left:0;width:100%}}
+
+/* live price */
+.liveprice{margin-top:16px;border:1px solid color-mix(in srgb, var(--green) 30%, var(--line));background:var(--green-soft);border-radius:14px;padding:13px 14px}
+.liveprice-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.liveprice-head b{font-size:13px}
+.liveprice-head span{font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+@media(min-width:560px){.price-grid{grid-template-columns:repeat(4,1fr)}}
+.price-grid div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.price-grid span{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.price-grid b{display:block;margin-top:3px;font-family:"IBM Plex Mono",monospace;font-size:14px;word-break:break-word}
+.liveprice p.note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+.liveprice a{font-weight:600;text-decoration:underline}
+
+/* widget */
+.widget-view{display:none}
+html[data-hatch-view="widget"] .app-view{display:none}
+html[data-hatch-view="widget"] .widget-view{display:flex}
+html[data-hatch-view="widget"] body{background:transparent}
+.widget-view{flex-direction:column;justify-content:center;height:100vh;height:100dvh;padding:8px;font-family:"IBM Plex Sans",sans-serif;overflow:hidden}
+.widget-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+.widget-card h2{margin:0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.widget-equity{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:700;margin:4px 0 1px;line-height:1}
+.widget-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-top:5px;border-top:1px solid var(--line);padding-top:5px}
+.widget-row b{color:var(--text);font-family:"IBM Plex Mono",monospace;font-size:11px;white-space:nowrap}
+html[data-hatch-size="small"] .widget-extra, html[data-hatch-size="medium"] .widget-extra{display:none}
+html[data-hatch-size="small"] .widget-card{padding:8px 10px}
+html[data-hatch-size="small"] .widget-equity{font-size:20px}
+html[data-hatch-size="medium"] .widget-equity{font-size:22px}
+html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] .widget-card{background:#000;color:#fff;border-color:#222}
+</style>
+</head>
+<body>
+
+<!-- APP VIEW -->
+<div class="app-view">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="dot-live" aria-hidden="true"></div>
+      <div>
+        <h1>Sniper Demo Bot <span>/ Solana</span></h1>
+        <p>Bot sniper meme coin — mode demo, harga &amp; koin beneran</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge demo">● Demo — Bukan Uang Asli</span>
+      <span class="badge scan">Scan tiap 15 menit</span>
+    </div>
+  </div>
+
+  <!-- LIVE BAR -->
+  <div class="livebar" role="status" aria-label="Status web aktif">
+    <div class="live-title"><span class="pulse" aria-hidden="true"></span> WEB AKTIF — LIVE</div>
+    <div class="live-meta">Jam WIB sekarang: <b id="liveClock">—</b> • Harga MARS dicek ulang otomatis tiap <b>60 detik</b> (berikutnya <b id="countdown">60</b> dtk) • Terakhir dicek: <b id="lastChecked">baru dibuka…</b></div>
+    <button class="btn-refresh" id="btnRefresh" type="button">↻ Cek Sekarang</button>
+  </div>
+
+  <!-- EQUITY -->
+  <section class="hero" aria-label="Saldo demo">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-label">Total Ekuitas Demo</div>
+        <div class="hero-equity">0,300 <small>SOL</small></div>
+        <p class="hero-sub">Modal awal demo 0,3 SOL. Sekarang 0,2 SOL lagi di posisi terbuka (MARS) dan 0,1 SOL standby. Belum ada profit / loss yang terkunci — trade pertama masih jalan.</p>
+        <div class="snapshot">
+          <span>📍 Halaman live:</span> <strong id="lastUpdated">baru dibuka…</strong> <span>— halaman ini narik harga MARS terbaru dari DexScreener tiap 60 detik, jadi bisa lo cek tiap menit. Angka demo (saldo, posisi, tally) diperbarui tiap ada laporan trade baru.</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span>Posisi Terbuka</span><b>1 / 1 max</b></div>
+        <div class="hstat"><span>Entry / Trade</span><b>0,2 SOL</b></div>
+        <div class="hstat"><span>Take Profit</span><b style="color:#7dffc4">+25%</b></div>
+        <div class="hstat"><span>Stop Loss</span><b style="color:#ffb3ab">−25%</b></div>
+        <div class="hstat"><span>Menang — Kalah</span><b>0 — 0</b></div>
+        <div class="hstat"><span>PnL Terkunci</span><b>0,000 SOL</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <!-- OPEN POSITION -->
+    <section class="card" aria-label="Posisi terbuka">
+      <div class="pos-head">
+        <div>
+          <h2>Posisi Terbuka Sekarang</h2>
+          <h3 style="margin-top:6px">Lagi megang 1 koin</h3>
+        </div>
+        <span class="status-pill">● OPEN — NUNGGU TP / SL</span>
+      </div>
+
+      <div style="margin-top:16px" class="token">
+        <div class="avatar">M</div>
+        <div>
+          <div style="font-weight:700;font-size:18px;line-height:1">MARS</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px">Trade demo #1 • Solana meme coin • via DexScreener trigger</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div class="mono" style="font-weight:700;font-size:16px">0,2 SOL</div>
+          <div style="font-size:12px;color:var(--muted)">ukuran posisi</div>
+        </div>
+      </div>
+
+      <div class="kv">
+        <div><span>Entry</span><b>0,2 SOL</b></div>
+        <div><span>Target TP</span><b style="color:var(--green)">+25%</b></div>
+        <div><span>Batas SL</span><b style="color:var(--red)">−25%</b></div>
+      </div>
+
+      <div class="liveprice" aria-label="Harga MARS live dari DexScreener">
+        <div class="liveprice-head"><b>💹 Harga MARS — Live dari DexScreener</b><span id="fetchStatus">menarik data…</span></div>
+        <div class="price-grid">
+          <div><span>Harga Sekarang</span><b id="marsPrice">…</b></div>
+          <div><span>Perubahan 24 Jam</span><b id="marsChange">…</b></div>
+          <div><span>Likuiditas</span><b id="marsLiq">…</b></div>
+          <div><span>Volume 24 Jam</span><b id="marsVol">…</b></div>
+        </div>
+        <p class="note" id="marsNote">Lagi narik harga terbaru… Pair yang ditampilin: MARS di Solana dengan likuiditas paling besar di DexScreener. <span id="marsLinkWrap" style="display:none">• <a id="marsLink" href="#" target="_blank" rel="noopener">Lihat pair-nya di DexScreener ↗</a></span></p>
+      </div>
+
+      <div class="range" aria-label="Rentang TP SL">
+        <div class="range-labels"><span>SL <b>−25%</b></span><span><b>ENTRY</b> • 0%</span><span>TP <b>+25%</b></span></div>
+        <div class="track"><div class="track-fill"></div><div class="marker"></div></div>
+        <p class="range-note">Posisi ditutup otomatis kalau harga nyentuh <b>+25%</b> (ambil untung) atau <b>−25%</b> (potong rugi). Belum ada hasil sampai salah satu kena — makanya tally masih 0-0.</p>
+      </div>
+
+      <div class="tally">
+        <div><span>Total Trade</span><b>1</b></div>
+        <div><span>Menang</span><b style="color:var(--green)">0</b></div>
+        <div><span>Kalah</span><b style="color:var(--red)">0</b></div>
+        <div><span>Win Rate</span><b>—</b></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="card" aria-label="Cara kerja bot">
+      <h2>Cara Kerja Bot</h2>
+      <h3 style="margin-top:6px">Dari token baru sampai eksekusi</h3>
+      <p class="desc">Niru alur bot di video Oezank IDC, tapi versi demo kita — tanpa Jupiter, tanpa duit beneran dulu.</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><b>Trigger DexScreener</b><p>Bot mantau event token baru / pair baru yang muncul di DexScreener tiap 15 menit.</p></div></li>
+        <li><span class="step-num">2</span><div><b>Scan likuiditas &amp; volume</b><p>Cek likuiditas cukup atau nggak, volume lagi jalan atau sepi. Yang tipis langsung skip.</p></div></li>
+        <li><span class="step-num">3</span><div><b>Filter + safety check</b><p>Saring pakai filter custom dan cek anti-honeypot / rug. Gagal satu aja = nggak dibeli.</p></div></li>
+        <li><span class="step-num">4</span><div><b>Entry 0,2 SOL</b><p>Kalau lolos semua, bot buka 1 posisi aja. Nggak nambah posisi lain sampai yang ini tutup.</p></div></li>
+        <li><span class="step-num">5</span><div><b>TP / SL otomatis ±25%</b><p>Harga naik 25% = tutup untung. Turun 25% = tutup rugi. Nggak ada hold berharap.</p></div></li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <!-- HISTORY -->
+    <section class="card" aria-label="Riwayat trade">
+      <h2>Riwayat Trade</h2>
+      <h3 style="margin-top:6px">Semua trade demo</h3>
+      <div class="table-wrap">
+        <div class="trade-row">
+          <div class="trade-left">
+            <div class="avatar">M</div>
+            <div class="trade-meta"><b>MARS — Trade #1</b><p>Entry 0,2 SOL • TP +25% / SL −25%</p></div>
+          </div>
+          <div class="trade-right"><span class="open-tag">OPEN</span><p style="margin-top:6px">PnL: —</p></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Belum ada trade yang tutup. Begitu MARS kena TP atau SL, hasilnya muncul di sini lengkap sama PnL-nya dalam SOL — menang / kalah ditulis apa adanya.</p>
+      </div>
+
+      <div class="clockbar">
+        <p>Jam sekarang (WIB): <span id="wibClock">—</span></p>
+        <p>Harga auto-cek tiap 60 detik • Scan bot tiap 15 menit</p>
+      </div>
+    </section>
+
+    <!-- RULES + LOG -->
+    <div style="display:grid;gap:14px">
+      <section class="card" aria-label="Aturan main">
+        <h2>Aturan Main Demo Ini</h2>
+        <h3 style="margin-top:6px">Biar kita nemu pas-nya</h3>
+        <div class="rules">
+          <div><span>Modal Demo</span><b>0,3 SOL</b></div>
+          <div><span>Entry</span><b>0,2 SOL / trade</b></div>
+          <div><span>Max Posisi</span><b>1 posisi aja</b></div>
+          <div><span>TP / SL</span><b>+25% / −25%</b></div>
+          <div><span>Interval Scan</span><b>Tiap 15 menit</b></div>
+          <div><span>Mode</span><b>DEMO — label demo di semua laporan</b></div>
+        </div>
+        <p class="desc" style="margin-top:12px">Tujuannya bukan pamer profit — tapi nguji gameplay: entry-nya pas atau nggak, filter-nya terlalu ketat / longgar, TP/SL 25% cocok atau nggak. Kalau pola bagusnya udah ketemu dan hasil demonya konsisten, baru ngomongin live.</p>
+      </section>
+
+      <section class="card" aria-label="Log aktivitas">
+        <h2>Log Terakhir</h2>
+        <div class="log">
+          <div class="log-item"><span class="log-time">19:51 WIB</span><p><b>Halaman pantau ini dibuat.</b> Posisi MARS masih open, tally 0-0.</p></div>
+          <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Trade #1 dibuka — MARS.</b> Entry 0,2 SOL, TP +25% SL −25% terpasang.</p></div>
+          <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Bot demo mulai jalan.</b> Modal 0,3 SOL disiapkan, scan tiap 15 menit aktif.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <div style="font-size:18px;line-height:1">⚠️</div>
+    <p><b>Ini DEMO.</b> <span>Angka SOL di halaman ini adalah modal demo buat nguji strategi — bukan profit beneran dan bukan duit asli yang lagi dipertaruhkan. Koin dan harganya beneran (dari market Solana) biar simulasinya kerasa asli, tapi semua hasil wajib dibaca sebagai hasil demo. Bukan saran finansial — DYOR.</span></p>
+  </div>
+
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.6">Sniper Demo Bot • Solana • DexScreener trigger • Tanpa Jupiter • Paper / demo dulu, live belakangan kalau lolos uji</p>
+
+</div>
+</div>
+
+<!-- WIDGET VIEW -->
+<div class="widget-view" aria-label="Widget Sniper Demo Bot">
+  <div class="widget-card">
+    <h2>🤖 Sniper Demo • DEMO</h2>
+    <div class="widget-equity">0,300 SOL</div>
+    <div style="font-size:12px;opacity:.75">Ekuitas demo • Modal awal 0,3 SOL</div>
+    <div class="widget-row"><span>Posisi terbuka</span><b>MARS • 0,2 SOL</b></div>
+    <div class="widget-row widget-extra"><span>TP / SL</span><b>+25% / −25%</b></div>
+    <div class="widget-row widget-extra"><span>Tally</span><b>0W — 0L</b></div>
+    <div class="widget-row"><span>Status</span><b style="color:var(--green)">● LIVE • OPEN</b></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var REFRESH_SEC = 60;
+  var countdown = REFRESH_SEC;
+  var fetching = false;
+
+  function wibTime(d){
+    return new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d) + ' WIB';
+  }
+  function wibFull(d){
+    return new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d) + ' WIB';
+  }
+  function setText(id, txt){
+    var el = document.getElementById(id);
+    if(el) el.textContent = txt;
+  }
+  function tick(){
+    try{
+      var t = wibTime(new Date());
+      setText('wibClock', t);
+      setText('liveClock', t);
+    }catch(e){}
+  }
+  tick(); setInterval(tick, 1000);
+
+  function fmtUsd(n){
+    if(n === null || n === undefined || isNaN(n)) return '—';
+    if(n >= 1000000) return '$' + (n/1000000).toFixed(2) + ' jt';
+    if(n >= 1000) return '$' + (n/1000).toFixed(1) + ' rb';
+    return '$' + n.toFixed(2);
+  }
+  function fmtPrice(s){
+    var n = parseFloat(s);
+    if(isNaN(n)) return '—';
+    if(n >= 1) return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:4});
+    if(n >= 0.01) return '$' + n.toLocaleString('en-US',{minimumFractionDigits:4, maximumFractionDigits:6});
+    return '$' + n.toLocaleString('en-US',{minimumFractionDigits:6, maximumFractionDigits:10});
+  }
+
+  function fetchMars(){
+    if(fetching) return;
+    fetching = true;
+    var btn = document.getElementById('btnRefresh');
+    if(btn){ btn.disabled = true; btn.textContent = 'Lagi ngecek…'; }
+    setText('fetchStatus', 'menarik data…');
+    fetch('https://api.dexscreener.com/latest/dex/search?q=MARS', {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(data){
+        var pairs = (data && data.pairs) || [];
+        var sol = pairs.filter(function(p){
+          return p.chainId === 'solana' && p.baseToken && p.baseToken.symbol === 'MARS' && p.priceUsd;
+        });
+        sol.sort(function(a,b){
+          var la = (a.liquidity && a.liquidity.usd) || 0;
+          var lb = (b.liquidity && b.liquidity.usd) || 0;
+          return lb - la;
+        });
+        var now = new Date();
+        if(!sol.length){
+          setText('marsPrice','belum ketemu');
+          setText('marsChange','—'); setText('marsLiq','—'); setText('marsVol','—');
+          setText('fetchStatus','pair MARS nggak ketemu — dicoba lagi otomatis');
+        } else {
+          var p = sol[0];
+          setText('marsPrice', fmtPrice(p.priceUsd));
+          var ch = p.priceChange && p.priceChange.h24;
+          var chEl = document.getElementById('marsChange');
+          if(chEl){
+            if(ch === null || ch === undefined || isNaN(ch)){ chEl.textContent = '—'; chEl.style.color = ''; }
+            else {
+              chEl.textContent = (ch > 0 ? '+' : '') + Number(ch).toFixed(2) + '%';
+              chEl.style.color = ch >= 0 ? 'var(--green)' : 'var(--red)';
+            }
+          }
+          setText('marsLiq', fmtUsd(p.liquidity && p.liquidity.usd));
+          setText('marsVol', fmtUsd(p.volume && p.volume.h24));
+          setText('fetchStatus', 'live • ' + wibTime(now));
+          var link = document.getElementById('marsLink');
+          var wrap = document.getElementById('marsLinkWrap');
+          if(link && wrap && p.url){ link.href = p.url; wrap.style.display = 'inline'; }
+        }
+        setText('lastChecked', wibTime(now));
+        setText('lastUpdated', wibFull(now));
+      })
+      .catch(function(){
+        var now = new Date();
+        setText('fetchStatus','gagal narik — koneksi? dicoba lagi otomatis');
+        setText('marsPrice','belum ketarik');
+        setText('lastChecked', wibTime(now) + ' (gagal, retry otomatis)');
+      })
+      .then(function(){
+        fetching = false;
+        countdown = REFRESH_SEC;
+        if(btn){ btn.disabled = false; btn.textContent = '↻ Cek Sekarang'; }
+      });
+  }
+
+  var btn = document.getElementById('btnRefresh');
+  if(btn) btn.addEventListener('click', fetchMars);
+  fetchMars();
+
+  setInterval(function(){
+    countdown--;
+    if(countdown <= 0){ fetchMars(); countdown = REFRESH_SEC; }
+    setText('countdown', String(Math.max(countdown, 0)));
+  }, 1000);
+})();
+</script>
+</body>
+</html>

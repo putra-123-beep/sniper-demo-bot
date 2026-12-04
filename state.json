@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-04T02:43:26.557726+00:00",
- "updated_at_wib": "2026-12-04 09:43 WIB",
+ "updated_at_utc": "2026-12-04T02:45:09.550274+00:00",
+ "updated_at_wib": "2026-12-04 09:45 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.273,
@@ -64,6 +64,23 @@
    "top10": 33.922836108795785
   }
  ],
- "pending_limits": [],
- "pending_limits_count": 0
+ "pending_limits": [
+  {
+   "status": "active",
+   "symbol": "QI",
+   "mint": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
+   "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
+   "entry_limit": 0.00122475,
+   "tp": 0.0015309375,
+   "sl": 0.0009185624999999999,
+   "size_sol": 0.1,
+   "target_pattern": "pullback-support",
+   "reason": "bukan G1: h1 +1369.0% > +50% \u2014 mengejar puncak, bukan pullback (tunggu mendingin)",
+   "price_at_signal": 0.001633,
+   "created_at_wib": "2026-12-04 09:44 WIB",
+   "expires_at_wib": "2026-12-04 21:44 WIB",
+   "filled_trade_id": null
+  }
+ ],
+ "pending_limits_count": 1
 }

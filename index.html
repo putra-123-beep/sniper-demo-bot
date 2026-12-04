@@ -470,6 +470,23 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     </div>
   </div>
 
+  <!-- LIMIT ORDER (PAPER) -->
+  <section class="card" style="margin-top:14px" aria-label="Limit order paper">
+    <div class="pos-head">
+      <div>
+        <h2>Limit Order (Paper)</h2>
+        <h3 style="margin-top:6px">Koin bagus yang lagi ditunggu pullback-nya</h3>
+      </div>
+      <span class="status-pill" id="limitCount">0 aktif — maks 3</span>
+    </div>
+    <p class="desc">Koin yang lolos safety tapi harganya belum nyentuh zona entry G1 (mis. h1 lagi panas &gt; +50%) dipasang limit paper: beli otomatis kalau harga turun ke harga limit, TP / SL ±25% dari harga isi. Kedaluwarsa 12 jam kalau nggak keisi. Ini DEMO — bukan order beneran, nggak ada dana yang bergerak.</p>
+    <div class="table-wrap">
+      <div id="limitList">
+        <p style="font-size:13px;color:var(--muted);margin:0">Belum ada limit aktif — bot lagi scan tiap 15 menit; limit baru muncul otomatis begitu ada koin yang lolos safety tapi harganya belum nyentuh zona entry G1.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="footer-note">
     <div style="font-size:18px;line-height:1">⚠️</div>
     <p><b>Ini DEMO.</b> <span>Angka SOL di halaman ini adalah modal demo buat nguji strategi — bukan profit beneran dan bukan duit asli yang lagi dipertaruhkan. Koin dan harganya beneran (dari market Solana) biar simulasinya kerasa asli, tapi semua hasil wajib dibaca sebagai hasil demo. Bukan saran finansial — DYOR.</span></p>
@@ -546,6 +563,18 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     if(n >= 1) return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:4});
     if(n >= 0.01) return '$' + n.toLocaleString('en-US',{minimumFractionDigits:4, maximumFractionDigits:6});
     return '$' + n.toLocaleString('en-US',{minimumFractionDigits:6, maximumFractionDigits:10});
+  }
+  function limitRemaining(expWib){
+    /* expires_at_wib bentuk "2026-12-04 20:11 WIB" — parse sebagai WIB (UTC+7) */
+    if(!expWib) return 'kedaluwarsa 12 jam';
+    var m = String(expWib).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if(!m) return 'kedaluwarsa 12 jam';
+    var expMs = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 7, +m[5]);
+    var diff = expMs - Date.now();
+    if(diff <= 0) return 'kedaluwarsa';
+    var mins = Math.floor(diff / 60000);
+    var h = Math.floor(mins / 60), mm = mins % 60;
+    return h > 0 ? ('sisa ~' + h + ' jam ' + mm + ' mnt') : ('sisa ~' + mm + ' mnt');
   }
 
   /* ---------- clocks ---------- */
@@ -750,6 +779,31 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       }
     }
     setText('historySummary', 'Tally dari data bot: ' + total.w + ' menang, ' + total.l + ' kalah dari ' + total.res + ' trade selesai (win rate ' + (total.wr == null ? '—' : total.wr + '%') + ', n=' + total.res + ') — gerbang live butuh minimal 30 trade selesai dengan winrate > 65% dan EV positif, plus persetujuan lo. Bot tetap scan tiap 15 menit; trade baru muncul di sini otomatis begitu bot mempublish state.json terbarunya.');
+
+    /* pending limits (paper) */
+    var lims = Array.isArray(st.pending_limits) ? st.pending_limits.filter(function(l){ return (l.status || 'active') === 'active'; }) : [];
+    var limCount = $('limitCount');
+    if(limCount) limCount.textContent = lims.length + ' aktif — maks 3';
+    var limList = $('limitList');
+    if(limList){
+      if(!lims.length){
+        limList.innerHTML = '<p style="font-size:13px;color:var(--muted);margin:0">Belum ada limit aktif — bot lagi scan tiap 15 menit; limit baru muncul otomatis begitu ada koin yang lolos safety tapi harganya belum nyentuh zona entry G1.</p>';
+      } else {
+        limList.innerHTML = lims.map(function(l){
+          var sym = (l.symbol || '?').split('/')[0].trim();
+          var remain = limitRemaining(l.expires_at_wib);
+          var reason = (l.reason || '').length > 140 ? (l.reason || '').slice(0, 140) + '…' : (l.reason || '');
+          return '<div class="trade-row"><div class="trade-left"><div class="avatar">' + esc(sym.charAt(0).toUpperCase()) + '</div>' +
+            '<div class="trade-meta"><b>' + esc(sym) + ' — Limit ' + esc(fmtPriceVal(l.entry_limit)) + '</b>' +
+            '<p>Target pola: ' + esc(l.target_pattern || 'pullback-support') + ' • Size ' + fmtSol(l.size_sol) + ' SOL • Harga saat sinyal ' + esc(fmtPriceVal(l.price_at_signal)) +
+            (l.created_at_wib ? ' • Dipasang ' + esc(l.created_at_wib) : '') + '</p>' +
+            (reason ? '<p>' + esc(reason) + '</p>' : '') + '</div></div>' +
+            '<div class="trade-right"><span class="open-tag">LIMIT AKTIF</span>' +
+            '<p style="margin-top:6px">TP ' + esc(fmtPriceVal(l.tp)) + ' • SL ' + esc(fmtPriceVal(l.sl)) + '</p>' +
+            '<p>' + esc(remain) + '</p></div></div>';
+        }).join('');
+      }
+    }
 
     /* log */
     var logEl = $('logList');

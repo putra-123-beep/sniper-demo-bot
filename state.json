@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-04T07:49:30.688379+00:00",
- "updated_at_wib": "2026-12-04 14:49 WIB",
+ "updated_at_utc": "2026-12-04T07:51:32.146356+00:00",
+ "updated_at_wib": "2026-12-04 14:51 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.273,
@@ -10,7 +10,7 @@
   "n": 1,
   "win_rate": 0.0,
   "ev_pct": -27.0,
-  "open": 0
+  "open": 1
  },
  "tally_by_variant": {
   "sniper": {
@@ -27,7 +27,7 @@
    "n": 1,
    "win_rate": 0.0,
    "ev_pct": -27.0,
-   "open": 0
+   "open": 1
   },
   "nabrak": {
    "wins": 0,
@@ -38,7 +38,31 @@
    "open": 0
   }
  },
- "positions_open": [],
+ "positions_open": [
+  {
+   "id": "S-20261204-07",
+   "coin": "Emmy / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0006563249999999999,
+   "tp": 0.00082040625,
+   "sl": 0.0004922437499999999,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 14:51 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump",
+   "pool": "C7UaS1vn83vEr3wwXJbJzS72PQxYmjEHLfbs1RVtMWUz",
+   "liq": 66037.31,
+   "fdv": 875029.0,
+   "vol24": 875875.52,
+   "top1": 3.92216554224436,
+   "top10": 23.377068231569055
+  }
+ ],
  "trades": [
   {
    "id": "S-20261204-06",
@@ -62,6 +86,29 @@
    "vol24": 631863.75,
    "top1": 5.6950997179453005,
    "top10": 33.922836108795785
+  },
+  {
+   "id": "S-20261204-07",
+   "coin": "Emmy / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.0006563249999999999,
+   "tp": 0.00082040625,
+   "sl": 0.0004922437499999999,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 14:51 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump",
+   "pool": "C7UaS1vn83vEr3wwXJbJzS72PQxYmjEHLfbs1RVtMWUz",
+   "liq": 66037.31,
+   "fdv": 875029.0,
+   "vol24": 875875.52,
+   "top1": 3.92216554224436,
+   "top10": 23.377068231569055
   }
  ],
  "pending_limits": [
@@ -80,23 +127,7 @@
    "created_at_wib": "2026-12-04 09:44 WIB",
    "expires_at_wib": "2026-12-04 21:44 WIB",
    "filled_trade_id": null
-  },
-  {
-   "status": "active",
-   "symbol": "Emmy",
-   "mint": "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump",
-   "pool": "C7UaS1vn83vEr3wwXJbJzS72PQxYmjEHLfbs1RVtMWUz",
-   "entry_limit": 0.0006563249999999999,
-   "tp": 0.00082040625,
-   "sl": 0.0004922437499999999,
-   "size_sol": 0.1,
-   "target_pattern": "pullback-support",
-   "reason": "bukan G1: h1 +760.0% > +50% \u2014 mengejar puncak, bukan pullback (tunggu mendingin)",
-   "price_at_signal": 0.0008751,
-   "created_at_wib": "2026-12-04 11:14 WIB",
-   "expires_at_wib": "2026-12-04 23:14 WIB",
-   "filled_trade_id": null
   }
  ],
- "pending_limits_count": 2
+ "pending_limits_count": 1
 }

@@ -39,6 +39,10 @@
     {
       "time": "19:14 WIB",
       "text": "Scan 19:14 (120 koin): G1 PASS QEPE/Jesus/QI + LIMIT QI/JOB/CLAUDIA. Tidak ada limit baru — 3 limit aktif sudah penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan) dan Jesus/QI/QEPE sudah naik +1300-1900% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL."
+    },
+    {
+      "time": "19:29 WIB",
+      "text": "Scan 19:29 (121 koin): G1 PASS QEPE/Jesus/QI + LIMIT QI/JOB/Pois. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QI/JOB sudah ada limit aktif (dedupe), Pois tidak ada slot; Jesus/QI/QEPE sudah naik +1300-2000% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL."
     }
   ],
   "mode": "LIVE",
@@ -93,7 +97,7 @@
     "wins": 0
   },
   "trades": [],
-  "updated_at_utc": "2026-12-04T12:18:46.747904+00:00",
-  "updated_at_wib": "04 Dec 2026 19:18 WIB",
+  "updated_at_utc": "2026-12-04T12:38:12.744+00:00",
+  "updated_at_wib": "04 Dec 2026 19:38 WIB",
   "wallet_sol": "3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb"
 }

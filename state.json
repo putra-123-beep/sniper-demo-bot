@@ -135,6 +135,10 @@
     {
       "time": "01:42 WIB",
       "text": "Scan 01:40 (134 koin): G1 PASS Pois/FIONA/JOB + LIMIT BRUH/QI/QEPE. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta, value 0 lamports), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Limit Orders + Positions Trojan kosong (pending_limits [] di state, tidak ada limit aktif yang bisa terisi, tidak ada fill). Pois +167% h24, FIONA +44,3% h24, JOB -11,3% h24 — bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 134 via Gecko + profiles/boosts. Scan pertama run ini terpotong restart runtime, diulang dan selesai 01:40 WIB.)"
+    },
+    {
+      "time": "01:55 WIB",
+      "text": "Scan 01:47 (135 koin): G1 PASS FIONA/NIO + LIMIT BRUH/QI/Pois. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta, value 0 lamports; panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Limit Orders + Positions Trojan kosong (tidak ada limit aktif yang bisa terisi, tidak ada fill). FIONA +39,7% h24, NIO +52,5% h24 — bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 135 via Gecko + profiles/boosts. Scan pertama run ini kena timeout 170 dtk, diulang dan selesai 01:47 WIB.)"
     }
   ],
   "mode": "LIVE",
@@ -168,7 +172,7 @@
       "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
     }
   ],
-  "updated_at_utc": "2026-12-04T18:42:00+00:00",
-  "updated_at_wib": "2026-12-05 01:42 WIB",
+  "updated_at_utc": "2026-12-04T18:55:13Z",
+  "updated_at_wib": "5 Des 01:55 WIB",
   "wallet_sol": 0
 }

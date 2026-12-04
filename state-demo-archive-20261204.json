@@ -1,0 +1,109 @@
+{
+ "updated_at_utc": "2026-12-04T11:53:29.158382+00:00",
+ "updated_at_wib": "2026-12-04 18:53 WIB",
+ "mode": "DEMO",
+ "demo_capital_sol": 0.3,
+ "demo_balance_sol": 0.246,
+ "tally_total": {
+  "wins": 0,
+  "losses": 2,
+  "n": 2,
+  "win_rate": 0.0,
+  "ev_pct": -27.0,
+  "open": 0
+ },
+ "tally_by_variant": {
+  "sniper": {
+   "wins": 0,
+   "losses": 0,
+   "n": 0,
+   "win_rate": null,
+   "ev_pct": null,
+   "open": 0
+  },
+  "g1": {
+   "wins": 0,
+   "losses": 2,
+   "n": 2,
+   "win_rate": 0.0,
+   "ev_pct": -27.0,
+   "open": 0
+  },
+  "nabrak": {
+   "wins": 0,
+   "losses": 0,
+   "n": 0,
+   "win_rate": null,
+   "ev_pct": null,
+   "open": 0
+  }
+ },
+ "positions_open": [],
+ "trades": [
+  {
+   "id": "S-20261204-06",
+   "coin": "QBIT / SOL",
+   "variant": "g1",
+   "status": "lost",
+   "outcome": "loss",
+   "size_sol": 0.1,
+   "entry": 0.00032025,
+   "tp": 0.0004003125,
+   "sl": 0.0002401875,
+   "pnl_sol_demo": -0.027,
+   "realized_return_pct": -27.0,
+   "recorded_at_wib": "2026-12-04 09:39 WIB",
+   "resolved_at_utc": "2026-12-04T02:41:30.745988+00:00",
+   "resolve_reason": "SL kena dulu",
+   "mint": "6maAJLxiSxgu3z9CgsgVPrka5J4U4qh1xyKNBPx6pump",
+   "pool": "5iDjeEDMzvwVXczoQjx8MLE1JT99ZSrkAL4HYYuKpZnr",
+   "liq": 45802.7,
+   "fdv": 427028.0,
+   "vol24": 631863.75,
+   "top1": 5.6950997179453005,
+   "top10": 33.922836108795785
+  },
+  {
+   "id": "S-20261204-07",
+   "coin": "Emmy / SOL",
+   "variant": "g1",
+   "status": "lost",
+   "outcome": "loss",
+   "size_sol": 0.1,
+   "entry": 0.0006563249999999999,
+   "tp": 0.00082040625,
+   "sl": 0.0004922437499999999,
+   "pnl_sol_demo": -0.027,
+   "realized_return_pct": -27.0,
+   "recorded_at_wib": "2026-12-04 14:51 WIB",
+   "resolved_at_utc": "2026-12-04T07:53:30.831567+00:00",
+   "resolve_reason": "SL kena dulu",
+   "mint": "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump",
+   "pool": "C7UaS1vn83vEr3wwXJbJzS72PQxYmjEHLfbs1RVtMWUz",
+   "liq": 66037.31,
+   "fdv": 875029.0,
+   "vol24": 875875.52,
+   "top1": 3.92216554224436,
+   "top10": 23.377068231569055
+  }
+ ],
+ "pending_limits": [
+  {
+   "status": "active",
+   "symbol": "QI",
+   "mint": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
+   "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
+   "entry_limit": 0.00122475,
+   "tp": 0.0015309375,
+   "sl": 0.0009185624999999999,
+   "size_sol": 0.1,
+   "target_pattern": "pullback-support",
+   "reason": "bukan G1: h1 +1369.0% > +50% \u2014 mengejar puncak, bukan pullback (tunggu mendingin)",
+   "price_at_signal": 0.001633,
+   "created_at_wib": "2026-12-04 09:44 WIB",
+   "expires_at_wib": "2026-12-04 21:44 WIB",
+   "filled_trade_id": null
+  }
+ ],
+ "pending_limits_count": 1
+}

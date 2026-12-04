@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Sniper Demo Bot — Pantau</title>
+<title>Live Trade — Pantau</title>
 <script id="hatch-space-target">
     (() => {
       const params = new URLSearchParams(location.hash.slice(1));
@@ -17,7 +17,7 @@
         root.dataset.hatchWidget = params.get("hatch_widget") || "default";
         root.dataset.hatchInstance = params.get("hatch_instance") || "";
         const sizes = ["small", "medium", "large", "watch", "watch_round"];
-        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? "small" : "small";
         const style = document.createElement("style");
         style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
         document.head.prepend(style);
@@ -62,8 +62,7 @@ button,[role="button"]{min-height:44px}
 .brand p{margin:3px 0 0;font-size:13px;color:var(--muted)}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
 .badge{font-size:11px;letter-spacing:.08em;font-weight:700;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-transform:uppercase}
-.badge.demo{background:#111;color:#fff;border-color:#111}
-@media(prefers-color-scheme:dark){.badge.demo{background:#fff;color:#000;border-color:#fff}}
+.badge.live{background:var(--green);color:#fff;border-color:var(--green)}
 .badge.scan{color:var(--green);border-color:color-mix(in srgb, var(--green) 30%, var(--line))}
 
 /* hero equity */
@@ -81,6 +80,17 @@ button,[role="button"]{min-height:44px}
 .hstat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .snapshot{margin-top:14px;font-size:12px;opacity:.65;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .snapshot strong{opacity:1}
+
+/* winrate card */
+.wr-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.wr-card{grid-template-columns:1fr 1fr;align-items:center}}
+.wr-big{font-family:"IBM Plex Mono",monospace;font-size:64px;line-height:1;font-weight:700;letter-spacing:-.04em;margin:6px 0 4px}
+.wr-big small{font-size:28px}
+.wr-note{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.wr-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wr-meta div{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px}
+.wr-meta span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+.wr-meta b{font-family:"IBM Plex Mono",monospace;font-size:18px;display:block;margin-top:4px}
 
 /* grid */
 .grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
@@ -115,14 +125,6 @@ button,[role="button"]{min-height:44px}
 .tally b{font-family:"IBM Plex Mono",monospace;font-size:22px;display:block;line-height:1}
 .tally span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
-/* steps */
-.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
-.steps li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-.steps li:first-child{border-top:0;padding-top:4px}
-.step-num{width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700;font-family:"IBM Plex Mono",monospace;flex-shrink:0;margin-top:1px}
-.steps b{font-size:14px;display:block}
-.steps p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
-
 /* rules */
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .rules div{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card)}
@@ -151,7 +153,7 @@ button,[role="button"]{min-height:44px}
 .log-item p{margin:0;color:var(--muted)}
 .log-item p b{color:var(--text)}
 
-.footer-note{margin-top:16px;background:var(--amber-soft);border:1px solid color-mix(in srgb, var(--amber) 22%, var(--line));border-radius:14px;padding:14px 16px;display:flex;gap:10px}
+.footer-note{margin-top:16px;background:var(--red-soft);border:1px solid color-mix(in srgb, var(--red) 22%, var(--line));border-radius:14px;padding:14px 16px;display:flex;gap:10px}
 .footer-note p{margin:0;font-size:13px;line-height:1.6;color:var(--text)}
 .footer-note p span{color:var(--muted)}
 
@@ -187,23 +189,6 @@ button,[role="button"]{min-height:44px}
 .liveprice p.note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
 .liveprice a{font-weight:600;text-decoration:underline}
 
-/* gameplay */
-.modes{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-@media(min-width:720px){.modes{grid-template-columns:1fr 1fr}}
-.mode{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2)}
-.mode-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.mode-tag{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:12px;padding:5px 9px;border-radius:8px;background:var(--text);color:var(--bg)}
-.mode-tag.alt{background:var(--green);color:#fff}
-.mode h4{margin:0;font-size:16px}
-.mode p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
-.mode ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6}
-.mode-tally{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
-.mode-tally b{font-family:"IBM Plex Mono",monospace;color:var(--text);font-size:13px}
-.gate{margin-top:14px;border:1px solid color-mix(in srgb, var(--green) 30%, var(--line));background:var(--green-soft);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6}
-.gate b{font-family:"IBM Plex Mono",monospace}
-.slot{display:flex;gap:10px;align-items:center;padding:12px 0 0;margin-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;line-height:1.5}
-.slot .avatar{background:var(--card2);color:var(--muted);border:1px dashed var(--line);width:38px;height:38px;border-radius:10px;font-size:15px}
-
 /* state warning */
 .state-warn{display:none;margin-bottom:14px;background:var(--red-soft);border:1px solid color-mix(in srgb, var(--red) 35%, var(--line));border-radius:14px;padding:12px 14px;gap:10px;align-items:flex-start}
 .state-warn.show{display:flex}
@@ -214,6 +199,11 @@ button,[role="button"]{min-height:44px}
 @media(max-width:560px){.state-warn{flex-wrap:wrap}.btn-state{margin-left:0;width:100%}}
 .openpos{border:1px solid color-mix(in srgb, var(--amber) 35%, var(--line));background:var(--amber-soft);border-radius:14px;padding:13px 14px;margin-top:14px}
 .loss-tag{font-size:11px;font-weight:700;color:var(--red);background:var(--red-soft);padding:3px 7px;border-radius:999px}
+
+/* wallet */
+.wallet-addr{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;word-break:break-all;line-height:1.5}
+.copy-btn{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--text);min-height:36px}
+.copy-btn:active{transform:scale(.97)}
 
 /* widget */
 .widget-view{display:none}
@@ -243,13 +233,13 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     <div class="brand">
       <div class="dot-live" aria-hidden="true"></div>
       <div>
-        <h1>Sniper Demo Bot <span>/ Solana</span></h1>
-        <p>Bot sniper meme coin — mode demo, harga &amp; koin beneran</p>
+        <h1>Live Trade <span>/ Solana</span></h1>
+        <p>Trading meme coin pakai Trojan — uang asli, 1 posisi max</p>
       </div>
     </div>
     <div class="badges">
-      <span class="badge demo">● Demo — Bukan Uang Asli</span>
-      <span class="badge scan">Scan tiap 15 menit</span>
+      <span class="badge live">● LIVE — Uang Asli</span>
+      <span class="badge scan">Pola Tiga Sentuhan</span>
     </div>
   </div>
 
@@ -268,248 +258,185 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
   </div>
 
   <!-- EQUITY -->
-  <section class="hero" aria-label="Saldo demo">
+  <section class="hero" aria-label="Saldo live">
     <div class="hero-grid">
       <div>
-        <div class="hero-label">Total Ekuitas Demo</div>
-        <div class="hero-equity" id="heroEquity">0,346 <small>SOL</small></div>
-        <p class="hero-sub" id="heroSub">Modal awal demo 0,3 SOL. Trade pertama MARS sudah tutup kena Take Profit jam 21:01 WIB — menang, return bersih +23% setelah fee, PnL terkunci +0,046 SOL (DEMO). Sekarang nggak ada posisi terbuka; saldo full standby buat entry berikutnya pakai gameplay G1 + Nabrak: 0,1 SOL per trade, maks 3 posisi barengan, maks 10 entry per 24 jam.</p>
+        <div class="hero-label">Total Ekuitas Live</div>
+        <div class="hero-equity" id="heroEquity">0,000 <small>SOL</small></div>
+        <p class="hero-sub" id="heroSub">Modal live 0,14 SOL. Belum ada trade — nunggu setup Tiga Sentuhan pertama: support disentuh ≥3x, bounce + FVG, entry 0,11 SOL, TP/SL ±25%.</p>
         <div class="snapshot">
           <span>📍 Data bot terakhir update:</span> <strong id="lastUpdated">memuat…</strong> <span>— saldo, posisi, tally, riwayat &amp; log di halaman ini dirender otomatis dari data bot (state.json) yang diambil ulang tiap 60 detik, tanpa update manual. Harga koin tetap ditarik live dari DexScreener tiap 60 detik.</span>
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><span>Posisi Terbuka</span><b id="hsOpen">0 / 3 max</b></div>
-        <div class="hstat"><span>Entry Baru / Trade</span><b>0,1 SOL</b></div>
+        <div class="hstat"><span>Posisi Terbuka</span><b id="hsOpen">0 / 1 max</b></div>
+        <div class="hstat"><span>Entry Baru / Trade</span><b>0,11 SOL</b></div>
         <div class="hstat"><span>Take Profit</span><b style="color:#7dffc4">+25%</b></div>
         <div class="hstat"><span>Stop Loss</span><b style="color:#ffb3ab">−25%</b></div>
-        <div class="hstat"><span>Menang — Kalah</span><b id="hsWL">1 — 0</b></div>
-        <div class="hstat"><span>PnL Terkunci</span><b id="hsPnl" style="color:#7dffc4">+0,046 SOL</b></div>
+        <div class="hstat"><span>Menang — Kalah</span><b id="hsWL">0 — 0</b></div>
+        <div class="hstat"><span>PnL Terkunci</span><b id="hsPnl" style="color:#7dffc4">—</b></div>
       </div>
+    </div>
+  </section>
+
+  <!-- WINRATE BESAR -->
+  <section class="wr-card" aria-label="Win rate live">
+    <div>
+      <div class="hero-label" style="color:var(--muted)">Win Rate Live</div>
+      <div class="wr-big" id="wrBig">—<small>%</small></div>
+      <p class="wr-note" id="wrNote">Belum ada trade live yang selesai — win rate muncul begitu trade pertama tutup.</p>
+    </div>
+    <div class="wr-meta">
+      <div><span>Menang</span><b id="wrW" style="color:var(--green)">0</b></div>
+      <div><span>Kalah</span><b id="wrL" style="color:var(--red)">0</b></div>
+      <div><span>Total Trade (n)</span><b id="wrN">0</b></div>
+      <div><span>EV / Trade</span><b id="wrEv">—</b></div>
     </div>
   </section>
 
   <div class="grid2">
     <!-- OPEN POSITION -->
-    <section class="card" aria-label="Trade terakhir">
+    <section class="card" aria-label="Posisi dan trade terakhir">
       <div class="pos-head">
         <div>
           <h2>Posisi &amp; Trade Terakhir</h2>
-          <h3 style="margin-top:6px" id="posTitle">0 dari 3 slot keisi — lagi kosong semua</h3>
+          <h3 style="margin-top:6px" id="posTitle">Belum ada posisi — nunggu setup Tiga Sentuhan</h3>
         </div>
-        <span class="status-pill won" id="posPill">✓ TUTUP — TP KENA • MENANG</span>
+        <span class="status-pill" id="posPill">● STANDBY</span>
       </div>
 
       <div id="openPositions"></div>
 
       <div style="margin-top:16px" class="token" id="lastTradeHead">
-        <div class="avatar" id="ltAvatar">M</div>
+        <div class="avatar" id="ltAvatar">—</div>
         <div>
-          <div style="font-weight:700;font-size:18px;line-height:1" id="ltCoin">MARS</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:3px" id="ltMeta">Trade demo #1 • Dibuka 19:38 WIB (aturan lama, sebelum G1 / Nabrak) • Tutup 21:01 WIB kena Take Profit — TP kena duluan sebelum SL</div>
+          <div style="font-weight:700;font-size:18px;line-height:1" id="ltCoin">Belum ada trade</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px" id="ltMeta">Trade live pertama muncul di sini begitu ada setup Tiga Sentuhan yang lolos filter + safety check.</div>
         </div>
         <div style="margin-left:auto;text-align:right">
-          <div class="mono" style="font-weight:700;font-size:16px" id="ltSize">0,2 SOL</div>
-          <div style="font-size:12px;color:var(--muted)">ukuran posisi • PnL <b id="ltPnl" style="color:var(--green)">+0,046 SOL</b></div>
+          <div class="mono" style="font-weight:700;font-size:16px" id="ltSize">—</div>
+          <div style="font-size:12px;color:var(--muted)">ukuran posisi • PnL <b id="ltPnl" style="color:var(--green)">—</b></div>
         </div>
       </div>
 
       <div class="kv" id="lastTradeKv">
-        <div><span>Entry</span><b id="ltEntrySize">0,2 SOL</b></div>
-        <div><span>Return Bersih</span><b id="ltReturn" style="color:var(--green)">+23%</b></div>
-        <div><span>PnL Terkunci</span><b id="ltPnl2" style="color:var(--green)">+0,046 SOL</b></div>
+        <div><span>Entry</span><b id="ltEntrySize">—</b></div>
+        <div><span>Return Bersih</span><b id="ltReturn" style="color:var(--green)">—</b></div>
+        <div><span>PnL Terkunci</span><b id="ltPnl2" style="color:var(--green)">—</b></div>
       </div>
 
-      <div class="liveprice" aria-label="Harga MARS live dari DexScreener">
-        <div class="liveprice-head"><b id="priceTitle">💹 Harga MARS — Live dari DexScreener</b><span id="fetchStatus">menarik data…</span></div>
+      <div class="liveprice" id="pricePanel" style="display:none" aria-label="Harga live dari DexScreener">
+        <div class="liveprice-head"><b id="priceTitle">💹 Harga — Live dari DexScreener</b><span id="fetchStatus">menarik data…</span></div>
         <div class="price-grid">
-          <div><span>Harga Sekarang</span><b id="marsPrice">…</b></div>
-          <div><span>Perubahan 24 Jam</span><b id="marsChange">…</b></div>
-          <div><span>Likuiditas</span><b id="marsLiq">…</b></div>
-          <div><span>Volume 24 Jam</span><b id="marsVol">…</b></div>
+          <div><span>Harga Sekarang</span><b id="coinPrice">…</b></div>
+          <div><span>Perubahan 24 Jam</span><b id="coinChange">…</b></div>
+          <div><span>Likuiditas</span><b id="coinLiq">…</b></div>
+          <div><span>Volume 24 Jam</span><b id="coinVol">…</b></div>
         </div>
-        <p class="note" id="marsNote"><span id="priceNoteText">Posisi MARS sudah tutup kena TP jam 21:01 WIB — harga live di bawah ini sekarang cuma referensi. Pair yang ditampilin: MARS di Solana dengan likuiditas paling besar di DexScreener.</span> <span id="marsLinkWrap" style="display:none">• <a id="marsLink" href="#" target="_blank" rel="noopener">Lihat pair-nya di DexScreener ↗</a></span></p>
+        <p class="note"><span id="priceNoteText">Harga live koin yang lagi dipantau.</span> <span id="coinLinkWrap" style="display:none">• <a id="coinLink" href="#" target="_blank" rel="noopener">Lihat pair-nya di DexScreener ↗</a></span></p>
       </div>
 
-      <div class="range" aria-label="Rentang TP SL">
+      <div class="range" id="rangeBox" style="display:none" aria-label="Rentang TP SL">
         <div class="range-labels"><span>SL <b>−25%</b></span><span><b>ENTRY</b> • 0%</span><span>TP <b>+25%</b></span></div>
-        <div class="track"><div class="track-fill"></div><div class="marker" id="rangeMarker" style="left:96%"></div></div>
-        <p class="range-note" id="rangeNote">Harga nyentuh <b>+25%</b> duluan jam 21:01 WIB — posisi ditutup otomatis di Take Profit, SL nggak kena. Setelah fee 2%, return bersihnya <b>+23%</b>: posisi 0,2 SOL menghasilkan PnL terkunci <b>+0,046 SOL</b> (DEMO).</p>
+        <div class="track"><div class="track-fill"></div><div class="marker" id="rangeMarker" style="left:50%"></div></div>
+        <p class="range-note" id="rangeNote">—</p>
       </div>
 
       <div class="tally">
-        <div><span>Total Trade</span><b id="tallyTotal">1</b></div>
-        <div><span>Menang</span><b id="tallyWin" style="color:var(--green)">1</b></div>
+        <div><span>Total Trade</span><b id="tallyTotal">0</b></div>
+        <div><span>Menang</span><b id="tallyWin" style="color:var(--green)">0</b></div>
         <div><span>Kalah</span><b id="tallyLoss" style="color:var(--red)">0</b></div>
-        <div><span>Win Rate</span><b id="tallyWR">100%</b></div>
-      </div>
-
-      <div id="slots">
-      <div class="slot">
-        <div class="avatar">+</div>
-        <div><b style="color:var(--text)">Slot 1 — kosong lagi</b><br>Barusan ditinggal MARS yang tutup TP. Bot lagi scan tiap 15 menit buat ngisi slot ini lagi.</div>
-      </div>
-      <div class="slot">
-        <div class="avatar">+</div>
-        <div><b style="color:var(--text)">Slot 2 — kosong</b><br>Entry berikutnya 0,1 SOL begitu ada setup G1 atau momentum Nabrak yang lolos filter.</div>
-      </div>
-      <div class="slot">
-        <div class="avatar">+</div>
-        <div><b style="color:var(--text)">Slot 3 — kosong</b><br>Maks 3 posisi barengan dan maks 10 entry per 24 jam, biar nggak cuma ngandelin 1 koin.</div>
-      </div>
+        <div><span>Win Rate</span><b id="tallyWR">—</b></div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="card" aria-label="Cara kerja bot">
-      <h2>Cara Kerja Bot</h2>
-      <h3 style="margin-top:6px">Dari token baru sampai eksekusi</h3>
-      <p class="desc">Niru alur bot di video Oezank IDC, tapi versi demo kita — tanpa Jupiter, tanpa duit beneran dulu.</p>
-      <ol class="steps">
-        <li><span class="step-num">1</span><div><b>Trigger DexScreener</b><p>Bot mantau event token baru / pair baru yang muncul di DexScreener tiap 15 menit.</p></div></li>
-        <li><span class="step-num">2</span><div><b>Scan likuiditas &amp; volume</b><p>Cek likuiditas cukup atau nggak, volume lagi jalan atau sepi. Yang tipis langsung skip.</p></div></li>
-        <li><span class="step-num">3</span><div><b>Filter + safety check</b><p>Saring pakai filter custom dan cek anti-honeypot / rug. Gagal satu aja = nggak dibeli.</p></div></li>
-        <li><span class="step-num">4</span><div><b>Pilih gameplay: G1 atau Nabrak</b><p>G1 nunggu setup lengkap — harga mantul di support / resistance, ada sinyal reversal, dan ada FVG di area itu. Nabrak ikut momentum: volume &amp; likuiditas meledak, bot masuk cepat. Dua-duanya tetap lewat safety check yang sama, filter nggak dilonggarkan.</p></div></li>
-        <li><span class="step-num">5</span><div><b>Entry 0,1 SOL — maks 3 posisi, 10 entry / 24 jam</b><p>Posisi dibuka kecil-kecil dan nyebar ke beberapa koin, bukan numpuk di 1 koin. Tiap mode (G1 / Nabrak) dicatat tally-nya sendiri-sendiri.</p></div></li>
-        <li><span class="step-num">6</span><div><b>TP / SL otomatis ±25%</b><p>Harga naik 25% = tutup untung. Turun 25% = tutup rugi. Nggak ada hold berharap.</p></div></li>
-      </ol>
-    </section>
+    <!-- WALLET + ATURAN -->
+    <div style="display:grid;gap:14px">
+      <section class="card" aria-label="Wallet Trojan">
+        <h2>Wallet Trojan — Solana</h2>
+        <h3 style="margin-top:6px">Dana live di sini</h3>
+        <div style="margin-top:12px">
+          <div class="wallet-addr" id="walletAddr">3r99…YJb</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="copy-btn" id="btnCopyWallet" type="button">📋 Salin Alamat</button>
+            <a class="copy-btn" id="walletSolscan" href="https://solscan.io/account/3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Lihat di Solscan ↗</a>
+          </div>
+        </div>
+        <div class="rules">
+          <div><span>Modal Live</span><b id="walletModal">0,14 SOL</b></div>
+          <div><span>Saldo On-Chain</span><b id="walletBal">0 SOL</b></div>
+        </div>
+        <p class="desc" id="walletNote">Dana sudah masuk — saldo 0,14227088 SOL, siap trade begitu ada setup Tiga Sentuhan.</p>
+      </section>
+
+      <section class="card" aria-label="Aturan live">
+        <h2>Aturan Live</h2>
+        <h3 style="margin-top:6px">Yang dijaga tiap trade</h3>
+        <div class="rules">
+          <div><span>Modal Live</span><b>0,14 SOL</b></div>
+          <div><span>Entry Baru</span><b>0,11 SOL / trade</b></div>
+          <div><span>Max Posisi</span><b>1 barengan</b></div>
+          <div><span>Pola</span><b>Tiga Sentuhan</b></div>
+          <div><span>TP / SL</span><b>+25% / −25%</b></div>
+          <div><span>Stop Harian</span><b>−0,05 SOL / hari</b></div>
+          <div><span>Gas Trojan</span><b>Eco — 0,0006 + 0,0006</b></div>
+          <div><span>AutoSell</span><b>AKTIF — TP +25% / SL −25%</b></div>
+          <div><span>Eksekusi</span><b>Trojan (tanpa Jupiter)</b></div>
+          <div><span>Slippage AutoSell</span><b>15% • expire 1 hari</b></div>
+        </div>
+        <p class="desc" style="margin-top:12px">Pola Tiga Sentuhan: support disentuh minimal 3x, lalu entry di bounce + FVG. Setup nggak lengkap = nggak entry. Sekali trade aja (1 posisi), TP/SL otomatis ±25% lewat AutoSell Trojan, stop harian −0,05 SOL — kena batas itu, berhenti hari itu juga.</p>
+      </section>
+    </div>
   </div>
-
-  <!-- GAMEPLAY -->
-  <section class="card" style="margin-top:14px" aria-label="Gameplay bot">
-    <h2>Gameplay</h2>
-    <h3 style="margin-top:6px">Dua cara entry, diuji barengan</h3>
-    <p class="desc">Entry sekarang nggak asal tembak. Mode utama pakai <b style="color:var(--text)">G1</b> — cuma pola setup yang ditargetkan winrate-nya di atas 65% yang diambil. Mode kedua pilihan gue: <b style="color:var(--text)">Nabrak</b>, buat nangkep momentum yang nggak nunggu setup rapi. Tally dihitung per mode, jadi kelihatan mana yang beneran jalan.</p>
-    <div class="modes">
-      <div class="mode">
-        <div class="mode-head"><span class="mode-tag">G1</span><h4>Gameplay Satu — S/R + Reversal + FVG</h4></div>
-        <p>Entry cuma kalau tiga syarat ketemu barengan di area yang sama:</p>
-        <ul>
-          <li>Harga lagi di <b>support / resistance</b> yang jelas</li>
-          <li>Muncul <b>sinyal reversal</b> (harga nolak lanjut, mulai balik arah)</li>
-          <li>Ada <b>FVG (fair value gap)</b> yang belum keisi di area itu</li>
-        </ul>
-        <p>Setup nggak lengkap = nggak entry, biarpun koinnya lagi rame. Ini mode yang ditargetkan polanya winrate &gt; 65%.</p>
-        <div class="mode-tally"><span>Trade <b id="g1N">0</b></span><span>Menang <b id="g1W">0</b></span><span>Kalah <b id="g1L">0</b></span><span>Win Rate <b id="g1WR">—</b></span></div>
-      </div>
-      <div class="mode">
-        <div class="mode-head"><span class="mode-tag alt">NABRAK</span><h4>Nabrak — Ikut Momentum</h4></div>
-        <p>Gameplay pilihan gue buat koin yang lagi meledak tapi belum sempat bikin setup G1:</p>
-        <ul>
-          <li>Token baru / pair baru dengan <b>volume &amp; likuiditas yang naik tajam</b></li>
-          <li>Bot <b>masuk cepat</b> ngikutin arah momentum, nggak nunggu pullback</li>
-          <li>Safety check tetap wajib lolos — momentum doang nggak cukup</li>
-        </ul>
-        <p>Lebih agresif dari G1, makanya ukurannya sama-sama kecil (0,1 SOL) dan tetap kena TP / SL ±25%.</p>
-        <div class="mode-tally"><span>Trade <b id="nbN">0</b></span><span>Menang <b id="nbW">0</b></span><span>Kalah <b id="nbL">0</b></span><span>Win Rate <b id="nbWR">—</b></span></div>
-      </div>
-    </div>
-    <div style="margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;background:var(--card2)">
-      <b style="font-size:14px">Mode Sniper — generasi awal</b>
-      <p style="margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.55">Trade yang dibuka sebelum gameplay G1 / Nabrak aktif (termasuk MARS, trade #1) dihitung di tally sniper ini, bukan di tally G1 / Nabrak.</p>
-      <div class="mode-tally"><span>Trade <b id="snN">1</b></span><span>Menang <b id="snW">1</b></span><span>Kalah <b id="snL">0</b></span><span>Win Rate <b id="snWR">100%</b></span></div>
-    </div>
-    <div class="gate">🎯 <b>Gerbang ke live:</b> satu mode baru dianggap lolos kalau dari minimal <b>30 trade</b> demo winrate-nya tetap <b>&gt; 65%</b> dan EV-nya positif — plus persetujuan lo. Di bawah itu, tetap demo. MARS (trade #1) dibuka sebelum dua mode ini ada, jadi nggak dihitung ke tally G1 / Nabrak — tapi kemenangannya (TP, +23% bersih) masuk tally keseluruhan di atas.</div>
-  </section>
 
   <div class="grid2">
     <!-- HISTORY -->
     <section class="card" aria-label="Riwayat trade">
       <h2>Riwayat Trade</h2>
-      <h3 style="margin-top:6px">Semua trade demo</h3>
+      <h3 style="margin-top:6px">Semua trade live</h3>
       <div class="table-wrap">
         <div id="historyList">
-        <div class="trade-row">
-          <div class="trade-left">
-            <div class="avatar">M</div>
-            <div class="trade-meta"><b>MARS — Trade #1</b><p>Entry 0,2 SOL • 19:38 → 21:01 WIB • TP kena duluan (gross +25%, bersih +23% setelah fee 2%)</p></div>
-          </div>
-          <div class="trade-right"><span class="win-tag">MENANG — TP</span><p style="margin-top:6px">PnL: <b style="color:var(--green)">+0,046 SOL</b></p></div>
+          <p style="font-size:13px;color:var(--muted);margin:0">Belum ada trade live — riwayat muncul otomatis begitu trade pertama dibuka dan ditutup.</p>
         </div>
-        </div>
-        <p id="historySummary" style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Trade pertama sudah tutup menang. Tally sementara: <b style="color:var(--text)">1 menang, 0 kalah</b> dari 1 trade selesai (win rate 100%, n=1) — masih jauh dari gerbang live yang butuh minimal 30 trade dengan winrate &gt; 65% dan EV positif. Trade G1 / Nabrak pertama belum ada; bot tetap scan tiap 15 menit.</p>
+        <p id="historySummary" style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Tally live: 0 menang, 0 kalah dari 0 trade selesai (n=0). Pola Tiga Sentuhan ditargetkan winrate di atas 65% di data analisis lama — angka live di halaman ini yang jadi bukti benerannya.</p>
       </div>
-
       <div class="clockbar">
         <p>Jam sekarang (WIB): <span id="wibClock">—</span></p>
-        <p>Harga auto-cek tiap 60 detik • Scan bot tiap 15 menit</p>
+        <p>Harga auto-cek tiap 60 detik • Data bot tiap 60 detik</p>
       </div>
     </section>
 
-    <!-- RULES + LOG -->
-    <div style="display:grid;gap:14px">
-      <section class="card" aria-label="Aturan main">
-        <h2>Aturan Main Demo Ini</h2>
-        <h3 style="margin-top:6px">Biar kita nemu pas-nya</h3>
-        <div class="rules">
-          <div><span>Modal Demo</span><b>0,3 SOL</b></div>
-          <div><span>Entry Baru</span><b>0,1 SOL / trade</b></div>
-          <div><span>Max Posisi</span><b>3 barengan</b></div>
-          <div><span>Max Entry</span><b>10 / 24 jam</b></div>
-          <div><span>Gameplay</span><b>G1 (S/R + reversal + FVG) + Nabrak (momentum)</b></div>
-          <div><span>Target Pola</span><b>Winrate &gt; 65%</b></div>
-          <div><span>TP / SL</span><b>+25% / −25%</b></div>
-          <div><span>Interval Scan</span><b>Tiap 15 menit</b></div>
-          <div><span>Mode</span><b>DEMO — label demo di semua laporan</b></div>
-          <div><span>Safety Filter</span><b>Tetap ketat — nggak dilonggarkan</b></div>
-        </div>
-        <p class="desc" style="margin-top:12px">Tujuannya bukan pamer profit — tapi nguji gameplay: entry G1-nya pas atau nggak, Nabrak kebablasan atau nggak, filter-nya terlalu ketat / longgar, TP/SL 25% cocok atau nggak. Mode yang lolos bar (winrate &gt; 65%, minimal 30 trade, EV positif) baru boleh diomongin buat live.</p>
-      </section>
-
-      <section class="card" aria-label="Log aktivitas">
-        <h2>Log Terakhir</h2>
-        <div class="log" id="logList">
-          <div class="log-item"><span class="log-time">21:01 WIB</span><p><b>MARS MENANG — TP kena.</b> Trade demo #1 tutup di Take Profit: return bersih +23% setelah fee, PnL +0,046 SOL (DEMO). Saldo demo naik 0,300 → 0,346 SOL. Tally keseluruhan: 1 menang, 0 kalah. Semua slot posisi kosong lagi.</p></div>
-          <div class="log-item"><span class="log-time">20:23 WIB</span><p><b>Upgrade gameplay aktif.</b> Entry sekarang pakai G1 (S/R + reversal + FVG, target pola winrate &gt; 65%) + Nabrak (momentum). Entry baru 0,1 SOL/trade, maks 3 posisi barengan, maks 10 entry/24 jam, tally dihitung per mode. Posisi MARS yang sudah open tidak diubah.</p></div>
-          <div class="log-item"><span class="log-time">19:51 WIB</span><p><b>Halaman pantau ini dibuat.</b> Posisi MARS masih open, tally 0-0.</p></div>
-          <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Trade #1 dibuka — MARS.</b> Entry 0,2 SOL, TP +25% SL −25% terpasang.</p></div>
-          <div class="log-item"><span class="log-time">Sebelumnya</span><p><b>Bot demo mulai jalan.</b> Modal 0,3 SOL disiapkan, scan tiap 15 menit aktif.</p></div>
-        </div>
-      </section>
-    </div>
+    <!-- LOG -->
+    <section class="card" aria-label="Log aktivitas">
+      <h2>Log Terakhir</h2>
+      <div class="log" id="logList">
+        <div class="log-item"><span class="log-time">—</span><p>Belum ada log — log live muncul begitu ada aktivitas trade.</p></div>
+      </div>
+    </section>
   </div>
-
-  <!-- LIMIT ORDER (PAPER) -->
-  <section class="card" style="margin-top:14px" aria-label="Limit order paper">
-    <div class="pos-head">
-      <div>
-        <h2>Limit Order (Paper)</h2>
-        <h3 style="margin-top:6px">Koin bagus yang lagi ditunggu pullback-nya</h3>
-      </div>
-      <span class="status-pill" id="limitCount">0 aktif — maks 3</span>
-    </div>
-    <p class="desc">Koin yang lolos safety tapi harganya belum nyentuh zona entry G1 (mis. h1 lagi panas &gt; +50%) dipasang limit paper: beli otomatis kalau harga turun ke harga limit, TP / SL ±25% dari harga isi. Kedaluwarsa 12 jam kalau nggak keisi. Ini DEMO — bukan order beneran, nggak ada dana yang bergerak.</p>
-    <div class="table-wrap">
-      <div id="limitList">
-        <p style="font-size:13px;color:var(--muted);margin:0">Belum ada limit aktif — bot lagi scan tiap 15 menit; limit baru muncul otomatis begitu ada koin yang lolos safety tapi harganya belum nyentuh zona entry G1.</p>
-      </div>
-    </div>
-  </section>
 
   <div class="footer-note">
     <div style="font-size:18px;line-height:1">⚠️</div>
-    <p><b>Ini DEMO.</b> <span>Angka SOL di halaman ini adalah modal demo buat nguji strategi — bukan profit beneran dan bukan duit asli yang lagi dipertaruhkan. Koin dan harganya beneran (dari market Solana) biar simulasinya kerasa asli, tapi semua hasil wajib dibaca sebagai hasil demo. Bukan saran finansial — DYOR.</span></p>
+    <p><b>Ini LIVE — uang asli.</b> <span>Angka SOL di halaman ini adalah dana beneran di wallet Trojan yang dipertaruhkan per trade (modal 0,14 SOL, entry 0,11 SOL, TP/SL ±25%). Trading meme coin berisiko tinggi — bisa rugi sampai seluruh modal. Bukan saran finansial — DYOR.</span></p>
   </div>
 
-  <p style="text-align:center;font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.6">Sniper Demo Bot • Solana • DexScreener trigger • Gameplay G1 + Nabrak • Tanpa Jupiter • Paper / demo dulu, live belakangan kalau lolos uji</p>
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.6">Live Trade • Solana • Trojan • Pola Tiga Sentuhan • TP/SL ±25% • Tanpa Jupiter</p>
 
 </div>
 </div>
 
 <!-- WIDGET VIEW -->
-<div class="widget-view" aria-label="Widget Sniper Demo Bot">
+<div class="widget-view" aria-label="Widget Live Trade">
   <div class="widget-card">
-    <h2>🤖 Sniper Demo • DEMO</h2>
-    <div class="widget-equity" id="wEquity">0,346 SOL</div>
-    <div style="font-size:12px;opacity:.75" id="wSub">Ekuitas demo • Modal awal 0,3 SOL • PnL +0,046</div>
-    <div class="widget-row"><span>Posisi terbuka</span><b id="wOpen">0 — MARS TP ✓</b></div>
-    <div class="widget-row widget-extra"><span>Slot posisi</span><b>0 dari 3 keisi</b></div>
-    <div class="widget-row widget-extra"><span>Gameplay</span><b>G1 + Nabrak</b></div>
-    <div class="widget-row widget-extra"><span>Entry baru</span><b>0,1 SOL • maks 10/24 jam</b></div>
+    <h2>📈 Live Trade • LIVE — Uang Asli</h2>
+    <div class="widget-equity" id="wEquity">0,000 SOL</div>
+    <div style="font-size:12px;opacity:.75" id="wSub">Ekuitas live • Modal 0,14 SOL • PnL —</div>
+    <div class="widget-row"><span>Posisi terbuka</span><b id="wOpen">0 — standby</b></div>
+    <div class="widget-row widget-extra"><span>Pola</span><b>Tiga Sentuhan</b></div>
+    <div class="widget-row widget-extra"><span>Entry baru</span><b>0,11 SOL • 1 posisi max</b></div>
     <div class="widget-row widget-extra"><span>TP / SL</span><b>+25% / −25%</b></div>
-    <div class="widget-row widget-extra"><span>Tally</span><b id="wTally">1W — 0L (100%) • target WR &gt;65%</b></div>
-    <div class="widget-row"><span>Status</span><b id="wStatus" style="color:var(--green)">● TP KENA ✓</b></div>
+    <div class="widget-row widget-extra"><span>Win rate</span><b id="wTally">0W — 0L (—)</b></div>
+    <div class="widget-row"><span>Status</span><b id="wStatus" style="color:var(--green)">● STANDBY</b></div>
   </div>
 </div>
 
@@ -519,8 +446,9 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
   var countdown = REFRESH_SEC;
   var fetchingPrice = false;
   var fetchingState = false;
-  var priceSymbol = 'MARS';
+  var priceSymbol = null;
   var priceHasOpen = false;
+  var walletFull = '3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb';
 
   /* ---------- helpers ---------- */
   function $(id){ return document.getElementById(id); }
@@ -543,6 +471,10 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     if(n === null || n === undefined || isNaN(n)) return '—';
     return Number(n).toFixed(3).replace('.', ',');
   }
+  function fmtSolFull(n){
+    if(n === null || n === undefined || isNaN(n)) return '—';
+    return Number(n).toFixed(8).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+  }
   function fmtSignedSol(n){
     if(n === null || n === undefined || isNaN(n)) return '—';
     return (Number(n) < 0 ? '-' : '+') + Math.abs(Number(n)).toFixed(3).replace('.', ',') + ' SOL';
@@ -564,17 +496,9 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     if(n >= 0.01) return '$' + n.toLocaleString('en-US',{minimumFractionDigits:4, maximumFractionDigits:6});
     return '$' + n.toLocaleString('en-US',{minimumFractionDigits:6, maximumFractionDigits:10});
   }
-  function limitRemaining(expWib){
-    /* expires_at_wib bentuk "2026-12-04 20:11 WIB" — parse sebagai WIB (UTC+7) */
-    if(!expWib) return 'kedaluwarsa 12 jam';
-    var m = String(expWib).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
-    if(!m) return 'kedaluwarsa 12 jam';
-    var expMs = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 7, +m[5]);
-    var diff = expMs - Date.now();
-    if(diff <= 0) return 'kedaluwarsa';
-    var mins = Math.floor(diff / 60000);
-    var h = Math.floor(mins / 60), mm = mins % 60;
-    return h > 0 ? ('sisa ~' + h + ' jam ' + mm + ' mnt') : ('sisa ~' + mm + ' mnt');
+  function shortAddr(a){
+    if(!a || a.length < 10) return a || '—';
+    return a.slice(0, 4) + '…' + a.slice(-3);
   }
 
   /* ---------- clocks ---------- */
@@ -587,22 +511,11 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- trade model (field names follow paper_trades_sniper.json) ---------- */
+  /* ---------- trade model (state.json LIVE) ---------- */
   function tradeSymbol(t){
     var c = (t.coin || '').split('/')[0].trim();
     return c || t.symbol || '?';
   }
-  function tradeMode(t){
-    var cands = [t.gameplay, t.entry_mode, t.play_mode, t.mode, t.variant];
-    for(var i = 0; i < cands.length; i++){
-      var v = (cands[i] || '').toString().toLowerCase();
-      if(v.indexOf('g1') === 0) return 'g1';
-      if(v.indexOf('nabrak') === 0) return 'nabrak';
-      if(v.indexOf('sniper') === 0) return 'sniper';
-    }
-    return 'sniper';
-  }
-  function modeLabel(m){ return m === 'g1' ? 'G1' : (m === 'nabrak' ? 'Nabrak' : 'Sniper'); }
   function isOpen(t){ var s = (t.status || '').toLowerCase(); return s === 'open' || s === 'opened' || s === 'active'; }
   function isWin(t){
     var s = (t.status || '').toLowerCase(), o = (t.outcome || '').toLowerCase();
@@ -614,9 +527,9 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     return ['won','lost','win','lose','loss','closed'].indexOf(s) >= 0 || ['win','won','lose','lost','loss'].indexOf(o) >= 0;
   }
   function tallyOf(list){
-    var w = 0, l = 0;
-    list.forEach(function(t){ if(!isResolved(t)) return; if(isWin(t)) w++; else l++; });
-    return { n: list.length, res: w + l, w: w, l: l, wr: (w + l) > 0 ? Math.round(w / (w + l) * 100) : null };
+    var w = 0, l = 0, res = 0;
+    list.forEach(function(t){ if(!isResolved(t)) return; res++; if(isWin(t)) w++; else l++; });
+    return { n: list.length, res: res, w: w, l: l, wr: res > 0 ? Math.round(w / res * 100) : null };
   }
   function recordedShort(t){
     if(t.recorded_at_wib){ var m = String(t.recorded_at_wib).match(/(\d{2}:\d{2})/); if(m) return m[1] + ' WIB'; }
@@ -630,54 +543,88 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     if(r.indexOf('hold') >= 0 || r.indexOf('12 jam') >= 0) return 'MAX HOLD';
     return t.resolve_reason || '';
   }
+  function pnlOf(t){ return t.pnl_sol != null ? Number(t.pnl_sol) : null; }
 
   /* ---------- render from state.json ---------- */
   function renderState(st, sourceLabel){
     var trades = Array.isArray(st.trades) ? st.trades : [];
-    var capital = st.demo_capital_sol != null ? Number(st.demo_capital_sol) : 0.3;
-    var balance = st.demo_balance_sol != null ? Number(st.demo_balance_sol) : null;
+    var capital = st.capital_sol != null ? Number(st.capital_sol) : 0.14;
+    var balance = st.balance_sol != null ? Number(st.balance_sol) : null;
     var open = trades.filter(isOpen);
     var resolved = trades.filter(isResolved);
     var total = tallyOf(trades);
-    var hasPnl = resolved.some(function(t){ return t.pnl_sol_demo != null; });
-    var pnl = resolved.reduce(function(a, t){ return a + (Number(t.pnl_sol_demo) || 0); }, 0);
+    var t = st.tally || {};
+    var wins = t.wins != null ? t.wins : total.w;
+    var losses = t.losses != null ? t.losses : total.l;
+    var n = t.n != null ? t.n : total.res;
+    var wrPct = t.win_rate != null ? Math.round(Number(t.win_rate) * 100) : total.wr;
+    var evPct = t.ev_pct != null ? Number(t.ev_pct) : null;
+    var hasPnl = resolved.some(function(x){ return pnlOf(x) != null; });
+    var pnl = resolved.reduce(function(a, x){ var p = pnlOf(x); return a + (p == null ? 0 : p); }, 0);
     var last = resolved.length ? resolved[resolved.length - 1] : null;
+
+    /* wallet */
+    if(st.wallet_sol){ walletFull = st.wallet_sol; }
+    setText('walletAddr', shortAddr(walletFull));
+    setText('walletModal', fmtSol(capital) + ' SOL');
+    setText('walletBal', balance != null ? (fmtSolFull(balance) + ' SOL') : '—');
+    var wn = $('walletNote');
+    if(wn){
+      wn.textContent = (balance != null && balance >= capital)
+        ? 'Dana sudah masuk — saldo ' + fmtSolFull(balance) + ' SOL, siap trade begitu ada setup Tiga Sentuhan.'
+        : 'Dana belum masuk — trade belum bisa jalan sampai saldo wallet terisi (modal 0,14 SOL).';
+    }
+    var ws2 = $('walletSolscan');
+    if(ws2 && walletFull) ws2.href = 'https://solscan.io/account/' + walletFull;
 
     /* hero */
     if(balance != null) setHTML('heroEquity', fmtSol(balance) + ' <small>SOL</small>');
-    setText('hsOpen', open.length + ' / 3 max');
-    setText('hsWL', total.w + ' — ' + total.l);
+    setText('hsOpen', open.length + ' / 1 max');
+    setText('hsWL', wins + ' — ' + losses);
     var pnlEl = $('hsPnl');
     if(pnlEl){ pnlEl.textContent = hasPnl ? fmtSignedSol(pnl) : '—'; pnlEl.style.color = pnl >= 0 ? '#7dffc4' : '#ffb3ab'; }
-    var sub = 'Modal awal demo ' + fmtSol(capital) + ' SOL.';
+    var sub = 'Modal live ' + fmtSol(capital) + ' SOL.';
     if(last){
       sub += ' Trade terakhir ' + tradeSymbol(last) + ' sudah tutup — ' + (isWin(last) ? 'menang' : 'kalah') +
         (last.realized_return_pct != null ? ', return bersih ' + fmtPct(last.realized_return_pct) + ' setelah fee' : '') +
-        (last.pnl_sol_demo != null ? ', PnL terkunci ' + fmtSignedSol(last.pnl_sol_demo) : '') + ' (DEMO).';
+        (pnlOf(last) != null ? ', PnL terkunci ' + fmtSignedSol(pnlOf(last)) : '') + '.';
     }
     if(open.length){
-      sub += ' Sekarang ada ' + open.length + ' posisi terbuka (' + open.map(tradeSymbol).join(', ') + '). Entry baru 0,1 SOL per trade, maks 3 posisi barengan, maks 10 entry per 24 jam.';
+      sub += ' Sekarang ada ' + open.length + ' posisi terbuka (' + open.map(tradeSymbol).join(', ') + '). Entry 0,11 SOL, TP/SL ±25% lewat AutoSell.';
     } else {
-      sub += ' Sekarang nggak ada posisi terbuka; saldo standby buat entry berikutnya pakai gameplay G1 + Nabrak: 0,1 SOL per trade, maks 3 posisi barengan, maks 10 entry per 24 jam.';
+      sub += ' Belum ada trade — nunggu setup Tiga Sentuhan pertama: support disentuh ≥3x, bounce + FVG, entry 0,11 SOL, TP/SL ±25%.';
     }
     setText('heroSub', sub);
 
-    var updIso = st.updated_at || st.generated_at || st.updated_at_utc || st.last_updated || null;
+    var updIso = st.updated_at_utc || st.updated_at || st.generated_at || st.last_updated || null;
     setText('lastUpdated', updIso ? (fmtIsoWibFull(updIso) || String(updIso)) : 'dari data bot (state.json), tanpa timestamp');
     setText('stateStatus', sourceLabel + (updIso && fmtIsoWib(updIso) ? ' • update ' + fmtIsoWib(updIso) : ''));
+
+    /* winrate besar */
+    setHTML('wrBig', (wrPct == null ? '—' : wrPct + '') + '<small>%</small>');
+    setText('wrW', String(wins));
+    setText('wrL', String(losses));
+    setText('wrN', String(n));
+    setText('wrEv', evPct == null ? '—' : fmtPct(evPct));
+    setText('wrNote', n === 0
+      ? 'Belum ada trade live yang selesai — win rate muncul begitu trade pertama tutup.'
+      : 'Dari ' + n + ' trade live selesai: ' + wins + ' menang, ' + losses + ' kalah. EV per trade ' + (evPct == null ? '—' : fmtPct(evPct)) + '.');
 
     /* position card header */
     var pill = $('posPill');
     if(open.length){
-      setText('posTitle', open.length + ' dari 3 slot keisi — ada posisi terbuka');
+      setText('posTitle', open.length + ' posisi terbuka — ' + open.map(tradeSymbol).join(', '));
       if(pill){ pill.textContent = '● ' + open.length + ' POSISI TERBUKA'; pill.className = 'status-pill'; }
     } else if(last){
-      setText('posTitle', '0 dari 3 slot keisi — lagi kosong semua');
+      setText('posTitle', 'Belum ada posisi terbuka — trade terakhir sudah tutup');
       if(pill){
         var w = isWin(last), tr = tagReason(last);
         pill.textContent = w ? ('✓ TUTUP — ' + (tr === 'TP' ? 'TP KENA • MENANG' : 'MENANG')) : ('✕ TUTUP — ' + (tr === 'SL' ? 'SL KENA • KALAH' : 'KALAH'));
         pill.className = 'status-pill' + (w ? ' won' : '');
       }
+    } else {
+      setText('posTitle', 'Belum ada posisi — nunggu setup Tiga Sentuhan');
+      if(pill){ pill.textContent = '● STANDBY'; pill.className = 'status-pill'; }
     }
 
     /* open positions */
@@ -688,7 +635,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         return '<div class="openpos"><div class="token">' +
           '<div class="avatar">' + esc(sym.charAt(0).toUpperCase()) + '</div>' +
           '<div><div style="font-weight:700;font-size:16px;line-height:1">' + esc(sym) + ' <span class="open-tag">OPEN</span></div>' +
-          '<div style="font-size:12.5px;color:var(--muted);margin-top:3px">Mode ' + esc(modeLabel(tradeMode(t))) + ' • Dibuka ' + esc(recordedShort(t)) +
+          '<div style="font-size:12.5px;color:var(--muted);margin-top:3px">Pola Tiga Sentuhan • Dibuka ' + esc(recordedShort(t)) +
           ' • Entry ' + esc(fmtPriceVal(t.entry)) + ' • TP ' + esc(fmtPriceVal(t.tp)) + ' • SL ' + esc(fmtPriceVal(t.sl)) + '</div></div>' +
           '<div style="margin-left:auto;text-align:right"><div class="mono" style="font-weight:700;font-size:15px">' + fmtSol(t.size_sol) + ' SOL</div>' +
           '<div style="font-size:12px;color:var(--muted)">ukuran posisi</div></div></div></div>';
@@ -698,65 +645,39 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     /* last resolved trade */
     var showLast = !!last;
     ['lastTradeHead','lastTradeKv'].forEach(function(id){ var el = $(id); if(el) el.style.display = showLast ? '' : 'none'; });
-    var rangeEl = document.querySelector('.range');
+    var rangeEl = $('rangeBox');
     if(rangeEl) rangeEl.style.display = showLast ? '' : 'none';
     if(last){
       var sym = tradeSymbol(last);
       var w = isWin(last);
       setText('ltAvatar', sym.charAt(0).toUpperCase());
       setText('ltCoin', sym);
-      setText('ltMeta', 'Trade demo #' + (trades.indexOf(last) + 1) + ' • Mode ' + modeLabel(tradeMode(last)) + ' • Dibuka ' + recordedShort(last) + ' • Tutup ' + resolvedShort(last) + (last.resolve_reason ? ' — ' + last.resolve_reason : ''));
+      setText('ltMeta', 'Trade live #' + (trades.indexOf(last) + 1) + ' • Pola Tiga Sentuhan • Dibuka ' + recordedShort(last) + ' • Tutup ' + resolvedShort(last) + (last.resolve_reason ? ' — ' + last.resolve_reason : ''));
       setText('ltSize', fmtSol(last.size_sol) + ' SOL');
-      var lp = $('ltPnl'); if(lp){ lp.textContent = fmtSignedSol(last.pnl_sol_demo); lp.style.color = w ? 'var(--green)' : 'var(--red)'; }
+      var lp = $('ltPnl'); if(lp){ lp.textContent = fmtSignedSol(pnlOf(last)); lp.style.color = w ? 'var(--green)' : 'var(--red)'; }
       setText('ltEntrySize', fmtSol(last.size_sol) + ' SOL');
       var lr2 = $('ltReturn'); if(lr2){ lr2.textContent = fmtPct(last.realized_return_pct); lr2.style.color = w ? 'var(--green)' : 'var(--red)'; }
-      var lp2 = $('ltPnl2'); if(lp2){ lp2.textContent = fmtSignedSol(last.pnl_sol_demo); lp2.style.color = w ? 'var(--green)' : 'var(--red)'; }
+      var lp2 = $('ltPnl2'); if(lp2){ lp2.textContent = fmtSignedSol(pnlOf(last)); lp2.style.color = w ? 'var(--green)' : 'var(--red)'; }
       var marker = $('rangeMarker');
       if(marker && last.realized_return_pct != null){
         var pct = Math.max(-25, Math.min(25, Number(last.realized_return_pct)));
         marker.style.left = (50 + pct / 25 * 46) + '%';
         marker.style.borderColor = w ? 'var(--green)' : 'var(--red)';
       }
-      setHTML('rangeNote', (w ? 'Harga nyentuh <b>Take Profit</b> duluan' : 'Harga nyentuh <b>Stop Loss</b> duluan') + ' — posisi ditutup otomatis jam ' + esc(resolvedShort(last)) + '. Return bersih setelah fee: <b>' + esc(fmtPct(last.realized_return_pct)) + '</b>; posisi ' + fmtSol(last.size_sol) + ' SOL menghasilkan PnL terkunci <b>' + esc(fmtSignedSol(last.pnl_sol_demo)) + '</b> (DEMO).');
+      setHTML('rangeNote', (w ? 'Harga nyentuh <b>Take Profit</b> duluan' : 'Harga nyentuh <b>Stop Loss</b> duluan') + ' — posisi ditutup otomatis jam ' + esc(resolvedShort(last)) + '. Return bersih setelah fee: <b>' + esc(fmtPct(last.realized_return_pct)) + '</b>; posisi ' + fmtSol(last.size_sol) + ' SOL menghasilkan PnL terkunci <b>' + esc(fmtSignedSol(pnlOf(last))) + '</b>.');
     }
 
     /* tally */
-    setText('tallyTotal', String(total.n));
-    setText('tallyWin', String(total.w));
-    setText('tallyLoss', String(total.l));
-    setText('tallyWR', total.wr == null ? '—' : total.wr + '%');
-
-    /* per-mode tallies */
-    [['g1','g1'],['nabrak','nb'],['sniper','sn']].forEach(function(pair){
-      var mt = tallyOf(trades.filter(function(t){ return tradeMode(t) === pair[0]; }));
-      setText(pair[1] + 'N', String(mt.n));
-      setText(pair[1] + 'W', String(mt.w));
-      setText(pair[1] + 'L', String(mt.l));
-      setText(pair[1] + 'WR', mt.wr == null ? '—' : mt.wr + '%');
-    });
-
-    /* slots */
-    var slotsEl = $('slots');
-    if(slotsEl){
-      var html = '';
-      for(var i = 0; i < 3; i++){
-        if(open[i]){
-          var t = open[i], s2 = tradeSymbol(t);
-          html += '<div class="slot"><div class="avatar" style="background:var(--green);color:#fff;border:0">' + esc(s2.charAt(0).toUpperCase()) + '</div>' +
-            '<div><b style="color:var(--text)">Slot ' + (i + 1) + ' — ' + esc(s2) + ' lagi open</b><br>Entry ' + fmtSol(t.size_sol) + ' SOL • mode ' + esc(modeLabel(tradeMode(t))) + ' • dibuka ' + esc(recordedShort(t)) + ' • TP / SL ±25%.</div></div>';
-        } else {
-          html += '<div class="slot"><div class="avatar">+</div>' +
-            '<div><b style="color:var(--text)">Slot ' + (i + 1) + ' — kosong</b><br>Bot lagi scan tiap 15 menit; entry berikutnya 0,1 SOL begitu ada setup G1 atau momentum Nabrak yang lolos filter.</div></div>';
-        }
-      }
-      slotsEl.innerHTML = html;
-    }
+    setText('tallyTotal', String(n));
+    setText('tallyWin', String(wins));
+    setText('tallyLoss', String(losses));
+    setText('tallyWR', wrPct == null ? '—' : wrPct + '%');
 
     /* history */
     var hl = $('historyList');
     if(hl){
       if(!trades.length){
-        hl.innerHTML = '<p style="font-size:13px;color:var(--muted);margin:0">Belum ada trade tercatat di data bot.</p>';
+        hl.innerHTML = '<p style="font-size:13px;color:var(--muted);margin:0">Belum ada trade live — riwayat muncul otomatis begitu trade pertama dibuka dan ditutup.</p>';
       } else {
         hl.innerHTML = trades.slice().reverse().map(function(t){
           var idx = trades.indexOf(t) + 1, sym = tradeSymbol(t), tag, pnlHtml = '';
@@ -766,44 +687,19 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
           } else if(isResolved(t)){
             var w2 = isWin(t), tr2 = tagReason(t);
             tag = '<span class="' + (w2 ? 'win-tag' : 'loss-tag') + '">' + (w2 ? 'MENANG' : 'KALAH') + (tr2 ? ' — ' + esc(tr2) : '') + '</span>';
-            pnlHtml = '<p style="margin-top:6px">PnL: <b style="color:' + (w2 ? 'var(--green)' : 'var(--red)') + '">' + esc(fmtSignedSol(t.pnl_sol_demo)) + '</b></p>';
+            pnlHtml = '<p style="margin-top:6px">PnL: <b style="color:' + (w2 ? 'var(--green)' : 'var(--red)') + '">' + esc(fmtSignedSol(pnlOf(t))) + '</b></p>';
           } else {
             tag = '<span class="open-tag">' + esc((t.status || '').toUpperCase()) + '</span>';
           }
           return '<div class="trade-row"><div class="trade-left"><div class="avatar">' + esc(sym.charAt(0).toUpperCase()) + '</div>' +
-            '<div class="trade-meta"><b>' + esc(sym) + ' — Trade #' + idx + '</b><p>Entry ' + fmtSol(t.size_sol) + ' SOL • Mode ' + esc(modeLabel(tradeMode(t))) + ' • ' + esc(recordedShort(t)) +
+            '<div class="trade-meta"><b>' + esc(sym) + ' — Trade #' + idx + '</b><p>Entry ' + fmtSol(t.size_sol) + ' SOL • Pola Tiga Sentuhan • ' + esc(recordedShort(t)) +
             (isResolved(t) ? ' → ' + esc(resolvedShort(t)) : '') +
             (t.realized_return_pct != null && isResolved(t) ? ' • Return bersih ' + esc(fmtPct(t.realized_return_pct)) : '') +
             '</p></div></div><div class="trade-right">' + tag + pnlHtml + '</div></div>';
         }).join('');
       }
     }
-    setText('historySummary', 'Tally dari data bot: ' + total.w + ' menang, ' + total.l + ' kalah dari ' + total.res + ' trade selesai (win rate ' + (total.wr == null ? '—' : total.wr + '%') + ', n=' + total.res + ') — gerbang live butuh minimal 30 trade selesai dengan winrate > 65% dan EV positif, plus persetujuan lo. Bot tetap scan tiap 15 menit; trade baru muncul di sini otomatis begitu bot mempublish state.json terbarunya.');
-
-    /* pending limits (paper) */
-    var lims = Array.isArray(st.pending_limits) ? st.pending_limits.filter(function(l){ return (l.status || 'active') === 'active'; }) : [];
-    var limCount = $('limitCount');
-    if(limCount) limCount.textContent = lims.length + ' aktif — maks 3';
-    var limList = $('limitList');
-    if(limList){
-      if(!lims.length){
-        limList.innerHTML = '<p style="font-size:13px;color:var(--muted);margin:0">Belum ada limit aktif — bot lagi scan tiap 15 menit; limit baru muncul otomatis begitu ada koin yang lolos safety tapi harganya belum nyentuh zona entry G1.</p>';
-      } else {
-        limList.innerHTML = lims.map(function(l){
-          var sym = (l.symbol || '?').split('/')[0].trim();
-          var remain = limitRemaining(l.expires_at_wib);
-          var reason = (l.reason || '').length > 140 ? (l.reason || '').slice(0, 140) + '…' : (l.reason || '');
-          return '<div class="trade-row"><div class="trade-left"><div class="avatar">' + esc(sym.charAt(0).toUpperCase()) + '</div>' +
-            '<div class="trade-meta"><b>' + esc(sym) + ' — Limit ' + esc(fmtPriceVal(l.entry_limit)) + '</b>' +
-            '<p>Target pola: ' + esc(l.target_pattern || 'pullback-support') + ' • Size ' + fmtSol(l.size_sol) + ' SOL • Harga saat sinyal ' + esc(fmtPriceVal(l.price_at_signal)) +
-            (l.created_at_wib ? ' • Dipasang ' + esc(l.created_at_wib) : '') + '</p>' +
-            (reason ? '<p>' + esc(reason) + '</p>' : '') + '</div></div>' +
-            '<div class="trade-right"><span class="open-tag">LIMIT AKTIF</span>' +
-            '<p style="margin-top:6px">TP ' + esc(fmtPriceVal(l.tp)) + ' • SL ' + esc(fmtPriceVal(l.sl)) + '</p>' +
-            '<p>' + esc(remain) + '</p></div></div>';
-        }).join('');
-      }
-    }
+    setText('historySummary', 'Tally live: ' + wins + ' menang, ' + losses + ' kalah dari ' + n + ' trade selesai (win rate ' + (wrPct == null ? '—' : wrPct + '%') + ', n=' + n + '). Pola Tiga Sentuhan ditargetkan winrate di atas 65% di data analisis lama — angka live di halaman ini yang jadi bukti benerannya.');
 
     /* log */
     var logEl = $('logList');
@@ -817,8 +713,8 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       } else if(trades.length){
         entries = [];
         trades.forEach(function(t){
-          entries.push({ time: recordedShort(t), text: tradeSymbol(t) + ' — trade #' + (trades.indexOf(t) + 1) + ' dibuka (' + fmtSol(t.size_sol) + ' SOL, mode ' + modeLabel(tradeMode(t)) + ').' });
-          if(isResolved(t)) entries.push({ time: resolvedShort(t), text: tradeSymbol(t) + ' ' + (isWin(t) ? 'MENANG' : 'KALAH') + ' — ' + (t.resolve_reason || 'resolve') + ', PnL ' + fmtSignedSol(t.pnl_sol_demo) + ' (DEMO). Saldo & tally diperbarui dari data bot.' });
+          entries.push({ time: recordedShort(t), text: tradeSymbol(t) + ' — trade live #' + (trades.indexOf(t) + 1) + ' dibuka (' + fmtSol(t.size_sol) + ' SOL, pola Tiga Sentuhan).' });
+          if(isResolved(t)) entries.push({ time: resolvedShort(t), text: tradeSymbol(t) + ' ' + (isWin(t) ? 'MENANG' : 'KALAH') + ' — ' + (t.resolve_reason || 'resolve') + ', PnL ' + fmtSignedSol(pnlOf(t)) + '. Saldo & tally diperbarui dari data bot.' });
         });
         entries.reverse();
       }
@@ -831,29 +727,36 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
 
     /* widget */
     if(balance != null) setText('wEquity', fmtSol(balance) + ' SOL');
-    setText('wSub', 'Ekuitas demo • Modal awal ' + fmtSol(capital) + ' SOL • PnL ' + (hasPnl ? fmtSignedSol(pnl) : '—'));
-    setText('wOpen', open.length ? (open.length + ' open — ' + tradeSymbol(open[0])) : ('0 — ' + (last ? tradeSymbol(last) + (isWin(last) ? ' TP ✓' : ' tutup') : 'kosong')));
-    setText('wTally', total.w + 'W — ' + total.l + 'L (' + (total.wr == null ? '—' : total.wr + '%') + ') • target WR >65%');
+    setText('wSub', 'Ekuitas live • Modal ' + fmtSol(capital) + ' SOL • PnL ' + (hasPnl ? fmtSignedSol(pnl) : '—'));
+    setText('wOpen', open.length ? (open.length + ' open — ' + tradeSymbol(open[0])) : ('0 — ' + (last ? tradeSymbol(last) + (isWin(last) ? ' TP ✓' : ' tutup') : 'standby')));
+    setText('wTally', wins + 'W — ' + losses + 'L (' + (wrPct == null ? '—' : wrPct + '%') + ')');
     var ws = $('wStatus');
     if(ws){
       if(open.length){ ws.textContent = '● ' + open.length + ' POSISI OPEN'; ws.style.color = 'var(--amber)'; }
       else if(last && isWin(last)){ ws.textContent = '● TP KENA ✓'; ws.style.color = 'var(--green)'; }
-      else { ws.textContent = '● STANDBY — SCAN'; ws.style.color = 'var(--green)'; }
+      else { ws.textContent = '● STANDBY'; ws.style.color = 'var(--green)'; }
     }
 
     /* price panel follows first open position, else last trade */
     priceHasOpen = open.length > 0;
-    var newSymbol = open.length ? tradeSymbol(open[0]) : (last ? tradeSymbol(last) : priceSymbol);
-    if(newSymbol && newSymbol !== priceSymbol){
-      priceSymbol = newSymbol;
-      fetchPrice();
+    var newSymbol = open.length ? tradeSymbol(open[0]) : (last ? tradeSymbol(last) : null);
+    var pp = $('pricePanel');
+    if(!newSymbol){
+      priceSymbol = null;
+      if(pp) pp.style.display = 'none';
     } else {
-      updatePriceNote(priceHasOpen);
+      if(pp) pp.style.display = '';
+      if(newSymbol !== priceSymbol){
+        priceSymbol = newSymbol;
+        fetchPrice();
+      } else {
+        updatePriceNote(priceHasOpen);
+      }
     }
   }
 
   function updatePriceNote(hasOpen){
-    setText('priceTitle', '💹 Harga ' + priceSymbol + ' — Live dari DexScreener');
+    setText('priceTitle', '💹 Harga ' + (priceSymbol || '—') + ' — Live dari DexScreener');
     setText('priceNoteText', hasOpen
       ? 'Posisi ' + priceSymbol + ' lagi OPEN — harga live ini yang dipantau bot buat TP / SL ±25%. Pair yang ditampilin: ' + priceSymbol + ' di Solana dengan likuiditas paling besar di DexScreener.'
       : 'Posisi ' + priceSymbol + ' sudah tutup — harga live di bawah ini sekarang cuma referensi. Pair yang ditampilin: ' + priceSymbol + ' di Solana dengan likuiditas paling besar di DexScreener.');
@@ -864,8 +767,6 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
     var w = $('stateWarn');
     if(!w) return;
     if(show){
-      /* tampilkan secara eksplisit: hapus atribut hidden + paksa display:flex,
-         biar banner & tombol "Muat Ulang Data" beneran kelihatan di jalur gagal fetch */
       w.removeAttribute('hidden');
       w.hidden = false;
       w.classList.add('show');
@@ -882,32 +783,23 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
   function fetchState(){
     if(fetchingState) return;
     fetchingState = true;
-    var urls = ['state.json', 'data:application/json;base64,eyJkZW1vX2JhbGFuY2Vfc29sIjowLjM0NiwiZGVtb19jYXBpdGFsX3NvbCI6MC4zLCJsb2ciOlt7InRleHQiOiJNQVJTIE1FTkFORyDigJQgVFAga2VuYS4gVHJhZGUgZGVtbyAjMSB0dXR1cCBkaSBUYWtlIFByb2ZpdDogcmV0dXJuIGJlcnNpaCArMjMlIHNldGVsYWggZmVlLCBQbkwgKzAsMDQ2IFNPTCAoREVNTykuIFNhbGRvIGRlbW8gbmFpayAwLDMwMCDihpIgMCwzNDYgU09MLiBUYWxseSBrZXNlbHVydWhhbjogMSBtZW5hbmcsIDAga2FsYWguIFNlbXVhIHNsb3QgcG9zaXNpIGtvc29uZyBsYWdpLiIsInRpbWUiOiIyMTowMSBXSUIifSx7InRleHQiOiJVcGdyYWRlIGdhbWVwbGF5IGFrdGlmLiBFbnRyeSBzZWthcmFuZyBwYWthaSBHMSAoUy9SICsgcmV2ZXJzYWwgKyBGVkcsIHRhcmdldCBwb2xhIHdpbnJhdGUgPiA2NSUpICsgTmFicmFrIChtb21lbnR1bSkuIEVudHJ5IGJhcnUgMCwxIFNPTC90cmFkZSwgbWFrcyAzIHBvc2lzaSBiYXJlbmdhbiwgbWFrcyAxMCBlbnRyeS8yNCBqYW0sIHRhbGx5IGRpaGl0dW5nIHBlciBtb2RlLiBQb3Npc2kgTUFSUyB5YW5nIHN1ZGFoIG9wZW4gdGlkYWsgZGl1YmFoLiIsInRpbWUiOiIyMDoyMyBXSUIifSx7InRleHQiOiJIYWxhbWFuIHBhbnRhdSBpbmkgZGlidWF0LiBQb3Npc2kgTUFSUyBtYXNpaCBvcGVuLCB0YWxseSAwLTAuIiwidGltZSI6IjE5OjUxIFdJQiJ9LHsidGV4dCI6IlRyYWRlICMxIGRpYnVrYSDigJQgTUFSUy4gRW50cnkgMCwyIFNPTCwgVFAgKzI1JSBTTCDiiJIyNSUgdGVycGFzYW5nLiIsInRpbWUiOiJTZWJlbHVtbnlhIn0seyJ0ZXh0IjoiQm90IGRlbW8gbXVsYWkgamFsYW4uIE1vZGFsIDAsMyBTT0wgZGlzaWFwa2FuLCBzY2FuIHRpYXAgMTUgbWVuaXQgYWt0aWYuIiwidGltZSI6IlNlYmVsdW1ueWEifV0sIm1vZGUiOiJERU1PIiwidHJhZGVzIjpbeyJjb2luIjoiTUFSUyAvIFNPTCIsImVudHJ5IjowLjAwMDkxNzEsImlkIjoiUy0yMDI2MTIwMy0wMSIsIm1vZGUiOiJERU1PIiwib3V0Y29tZSI6IndpbiIsInBubF9zb2xfZGVtbyI6MC4wNDYsInJlYWxpemVkX3JldHVybl9wY3QiOjIzLjAsInJlY29yZGVkX2F0X3V0YyI6IjIwMjYtMTItMDNUMTI6Mzg6MjUuMzY3NzYwKzAwOjAwIiwicmVjb3JkZWRfYXRfd2liIjoiMjAyNi0xMi0wMyAxOTozOCBXSUIiLCJyZXNvbHZlX3JlYXNvbiI6IlRQIGtlbmEgZHVsdSIsInJlc29sdmVkX2F0X3V0YyI6IjIwMjYtMTItMDNUMTQ6MDE6MTIuNzI2NTExKzAwOjAwIiwic2l6ZV9zb2wiOjAuMiwic2wiOjAuMDAwNjg3ODI1LCJzdGF0dXMiOiJ3b24iLCJ0cCI6MC4wMDExNDYzNzUsInZhcmlhbnQiOiJzbmlwZXIifV0sInVwZGF0ZWRfYXQiOiIyMDI2LTEyLTAzVDE0OjAxOjEyLjcyNjUxMSswMDowMCIsInZhcmlhbnQiOiJzbmlwZXIifQ=='];
-    function tryUrl(i){
-      if(i >= urls.length){
+    fetch('state.json', { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(data){
+        fetchingState = false;
+        renderState(data, 'live dari bot');
+        showWarn(false);
+      })
+      .catch(function(){
         fetchingState = false;
         showWarn(true);
         setText('stateStatus', 'gagal dimuat — angka di halaman bisa basi');
-        return;
-      }
-      fetch(urls[i], { cache: 'no-store' })
-        .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function(data){
-          fetchingState = false;
-          renderState(data, i === 0 ? 'live dari bot' : 'dari salinan state.json bawaan halaman — data bisa basi');
-          /* state.json utama gagal tapi salinan bawaan ketarik = tetap jalur gagal:
-             halaman pakai data fallback yang bisa basi, jadi banner peringatan
-             + tombol "Muat Ulang Data" WAJIB tampil, bukan disembunyikan. */
-          showWarn(i !== 0);
-        })
-        .catch(function(){ tryUrl(i + 1); });
-    }
-    tryUrl(0);
+      });
   }
 
   /* ---------- fetch live price from DexScreener ---------- */
   function fetchPrice(){
-    if(fetchingPrice) return;
+    if(fetchingPrice || !priceSymbol) return;
     fetchingPrice = true;
     var btn = $('btnRefresh');
     if(btn){ btn.disabled = true; btn.textContent = 'Lagi ngecek…'; }
@@ -927,14 +819,14 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
         });
         var now = new Date();
         if(!sol.length){
-          setText('marsPrice', 'belum ketemu');
-          setText('marsChange', '—'); setText('marsLiq', '—'); setText('marsVol', '—');
+          setText('coinPrice', 'belum ketemu');
+          setText('coinChange', '—'); setText('coinLiq', '—'); setText('coinVol', '—');
           setText('fetchStatus', 'pair ' + priceSymbol + ' nggak ketemu — dicoba lagi otomatis');
         } else {
           var p = sol[0];
-          setText('marsPrice', fmtPriceVal(p.priceUsd));
+          setText('coinPrice', fmtPriceVal(p.priceUsd));
           var ch = p.priceChange && p.priceChange.h24;
-          var chEl = $('marsChange');
+          var chEl = $('coinChange');
           if(chEl){
             if(ch === null || ch === undefined || isNaN(ch)){ chEl.textContent = '—'; chEl.style.color = ''; }
             else {
@@ -942,10 +834,10 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
               chEl.style.color = ch >= 0 ? 'var(--green)' : 'var(--red)';
             }
           }
-          setText('marsLiq', fmtUsd(p.liquidity && p.liquidity.usd));
-          setText('marsVol', fmtUsd(p.volume && p.volume.h24));
+          setText('coinLiq', fmtUsd(p.liquidity && p.liquidity.usd));
+          setText('coinVol', fmtUsd(p.volume && p.volume.h24));
           setText('fetchStatus', 'live • ' + wibTime(now));
-          var link = $('marsLink'), wrap = $('marsLinkWrap');
+          var link = $('coinLink'), wrap = $('coinLinkWrap');
           if(link && wrap && p.url){ link.href = p.url; wrap.style.display = 'inline'; }
         }
         setText('lastChecked', wibTime(now));
@@ -953,7 +845,7 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       .catch(function(){
         var now = new Date();
         setText('fetchStatus', 'gagal narik — koneksi? dicoba lagi otomatis');
-        setText('marsPrice', 'belum ketarik');
+        setText('coinPrice', 'belum ketarik');
         setText('lastChecked', wibTime(now) + ' (gagal, retry otomatis)');
       })
       .then(function(){
@@ -963,15 +855,27 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
       });
   }
 
-  function refreshAll(){ fetchState(); fetchPrice(); }
+  function refreshAll(){ fetchState(); if(priceSymbol) fetchPrice(); }
 
   var btn = $('btnRefresh');
   if(btn) btn.addEventListener('click', refreshAll);
   var btnState = $('btnStateRefresh');
   if(btnState) btnState.addEventListener('click', refreshAll);
 
+  var btnCopy = $('btnCopyWallet');
+  if(btnCopy) btnCopy.addEventListener('click', function(){
+    var done = function(){ btnCopy.textContent = '✓ Disalin'; setTimeout(function(){ btnCopy.textContent = '📋 Salin Alamat'; }, 2000); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(walletFull).then(done, function(){ btnCopy.textContent = walletFull; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = walletFull; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ btnCopy.textContent = walletFull; }
+      document.body.removeChild(ta);
+    }
+  });
+
   fetchState();
-  fetchPrice();
 
   setInterval(function(){
     countdown--;
@@ -983,3 +887,4 @@ html[data-hatch-size="watch"] .widget-card, html[data-hatch-size="watch_round"] 
 </script>
 </body>
 </html>
+

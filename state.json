@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-04T02:37:28.168092+00:00",
- "updated_at_wib": "2026-12-04 09:37 WIB",
+ "updated_at_utc": "2026-12-04T02:39:32.293956+00:00",
+ "updated_at_wib": "2026-12-04 09:39 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.3,
@@ -10,7 +10,7 @@
   "n": 0,
   "win_rate": null,
   "ev_pct": null,
-  "open": 0
+  "open": 1
  },
  "tally_by_variant": {
   "sniper": {
@@ -27,7 +27,7 @@
    "n": 0,
    "win_rate": null,
    "ev_pct": null,
-   "open": 0
+   "open": 1
   },
   "nabrak": {
    "wins": 0,
@@ -38,25 +38,56 @@
    "open": 0
   }
  },
- "positions_open": [],
- "trades": [],
- "pending_limits": [
+ "positions_open": [
   {
-   "status": "active",
-   "symbol": "QBIT",
-   "mint": "6maAJLxiSxgu3z9CgsgVPrka5J4U4qh1xyKNBPx6pump",
-   "pool": "5iDjeEDMzvwVXczoQjx8MLE1JT99ZSrkAL4HYYuKpZnr",
-   "entry_limit": 0.00032025,
+   "id": "S-20261204-06",
+   "coin": "QBIT / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.00032025,
    "tp": 0.0004003125,
    "sl": 0.0002401875,
-   "size_sol": 0.1,
-   "target_pattern": "pullback-support",
-   "reason": "bukan G1: h1 +319.0% > +50% \u2014 mengejar puncak, bukan pullback (tunggu mendingin)",
-   "price_at_signal": 0.000427,
-   "created_at_wib": "2026-12-04 08:59 WIB",
-   "expires_at_wib": "2026-12-04 20:59 WIB",
-   "filled_trade_id": null
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 09:39 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "6maAJLxiSxgu3z9CgsgVPrka5J4U4qh1xyKNBPx6pump",
+   "pool": "5iDjeEDMzvwVXczoQjx8MLE1JT99ZSrkAL4HYYuKpZnr",
+   "liq": 45802.7,
+   "fdv": 427028.0,
+   "vol24": 631863.75,
+   "top1": 5.6950997179453005,
+   "top10": 33.922836108795785
   }
  ],
- "pending_limits_count": 1
+ "trades": [
+  {
+   "id": "S-20261204-06",
+   "coin": "QBIT / SOL",
+   "variant": "g1",
+   "status": "open",
+   "outcome": null,
+   "size_sol": 0.1,
+   "entry": 0.00032025,
+   "tp": 0.0004003125,
+   "sl": 0.0002401875,
+   "pnl_sol_demo": null,
+   "realized_return_pct": null,
+   "recorded_at_wib": "2026-12-04 09:39 WIB",
+   "resolved_at_utc": null,
+   "resolve_reason": null,
+   "mint": "6maAJLxiSxgu3z9CgsgVPrka5J4U4qh1xyKNBPx6pump",
+   "pool": "5iDjeEDMzvwVXczoQjx8MLE1JT99ZSrkAL4HYYuKpZnr",
+   "liq": 45802.7,
+   "fdv": 427028.0,
+   "vol24": 631863.75,
+   "top1": 5.6950997179453005,
+   "top10": 33.922836108795785
+  }
+ ],
+ "pending_limits": [],
+ "pending_limits_count": 0
 }

@@ -1,6 +1,6 @@
 {
- "updated_at_utc": "2026-12-04T04:13:28.733870+00:00",
- "updated_at_wib": "2026-12-04 11:13 WIB",
+ "updated_at_utc": "2026-12-04T04:15:35.532626+00:00",
+ "updated_at_wib": "2026-12-04 11:15 WIB",
  "mode": "DEMO",
  "demo_capital_sol": 0.3,
  "demo_balance_sol": 0.273,
@@ -80,7 +80,23 @@
    "created_at_wib": "2026-12-04 09:44 WIB",
    "expires_at_wib": "2026-12-04 21:44 WIB",
    "filled_trade_id": null
+  },
+  {
+   "status": "active",
+   "symbol": "Emmy",
+   "mint": "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump",
+   "pool": "C7UaS1vn83vEr3wwXJbJzS72PQxYmjEHLfbs1RVtMWUz",
+   "entry_limit": 0.0006563249999999999,
+   "tp": 0.00082040625,
+   "sl": 0.0004922437499999999,
+   "size_sol": 0.1,
+   "target_pattern": "pullback-support",
+   "reason": "bukan G1: h1 +760.0% > +50% \u2014 mengejar puncak, bukan pullback (tunggu mendingin)",
+   "price_at_signal": 0.0008751,
+   "created_at_wib": "2026-12-04 11:14 WIB",
+   "expires_at_wib": "2026-12-04 23:14 WIB",
+   "filled_trade_id": null
   }
  ],
- "pending_limits_count": 1
+ "pending_limits_count": 2
 }

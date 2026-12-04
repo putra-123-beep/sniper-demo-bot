@@ -1,106 +1,110 @@
 {
-    "balance_sol": 0,
-    "capital_sol": 0.14,
-    "config": {
-        "autosell": "AKTIF",
-        "autosell_expire_days": 1,
-        "autosell_sl": "-25% 100%",
-        "autosell_slippage_pct": 15,
-        "autosell_tp": "+25% 100%",
-        "daily_stop_sol": -0.05,
-        "entry_sol": 0.11,
-        "executor": "Trojan (tanpa Jupiter)",
-        "gas": "Eco",
-        "max_positions": 1,
-        "pattern": "Tiga Sentuhan",
-        "pattern_detail": "Support disentuh ≥3x, bounce + FVG",
-        "priority_fee_sol": 0.0006,
-        "sl_pct": -25,
-        "tip_sol": 0.0006,
-        "tp_pct": 25
-    },
-    "log": [
-        {
-            "text": "Dashboard pindah ke mode LIVE — tally mulai dari nol. Modal live 0,14 SOL, entry 0,11 SOL/trade, pola Tiga Sentuhan, TP/SL ±25%.",
-            "time": "18:55 WIB"
-        },
-        {
-            "text": "Setup Trojan selesai: wallet baru 3r99…YJb, gas Eco (priority 0,0006 + tip 0,0006 SOL), AutoSell Profile 1 AKTIF (TP +25% 100%, SL -25% 100%, slippage 15%, expire 1 hari).",
-            "time": "18:42 WIB"
-        },
-        {
-            "text": "Dana masuk: 0,14227088 SOL dari Fauzi terverifikasi on-chain (tx 543CMBUEg3omszLAey9g…, finalized). Modal live 0,14 SOL siap — trading jalan begitu ada setup Tiga Sentuhan.",
-            "time": "18:56 WIB"
-        },
-        {
-            "time": "19:18 WIB",
-            "text": "Scan universe dilebarin (121 koin: DexScreener halaman 1 + trending + top volume). 2 sinyal G1 (Jesus, QI) TIDAK dibeli market — keduanya sudah naik +1400% dalam 24 jam, ngejar puncak. 3 limit buy dipasang di Trojan: JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094 — masing-masing 0,11 SOL, TP/SL ±25% via AutoSell, kedaluwarsa 12 jam."
-        },
-        {
-            "time": "19:14 WIB",
-            "text": "Scan 19:14 (120 koin): G1 PASS QEPE/Jesus/QI + LIMIT QI/JOB/CLAUDIA. Tidak ada limit baru — 3 limit aktif sudah penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan) dan Jesus/QI/QEPE sudah naik +1300-1900% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL."
-        },
-        {
-            "time": "19:29 WIB",
-            "text": "Scan 19:29 (121 koin): G1 PASS QEPE/Jesus/QI + LIMIT QI/JOB/Pois. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QI/JOB sudah ada limit aktif (dedupe), Pois tidak ada slot; Jesus/QI/QEPE sudah naik +1300-2000% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL."
-        },
-        {
-            "time": "19:44 WIB",
-            "text": "Scan 19:44 (123 koin): G1 PASS QEPE + LIMIT QI/JOB/Jesus. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QEPE/QI/JOB sudah ada limit aktif (dedupe), Jesus tidak ada slot; QEPE sudah naik +1739% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL (RPC)."
-        },
-        {
-            "time": "20:10 WIB",
-            "text": "Scan 20:10 (125 koin): G1 PASS QEPE/Pois/QI + LIMIT BRUH/QI/JOB. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QEPE/QI/JOB sudah ada limit aktif (dedupe), Pois/BRUH tidak ada slot; QEPE/Pois/QI sudah naik +412-1961% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL (panel Trojan 0,142 SOL; cek RPC langsung gagal — proxy timeout)."
-        },
-        {
-            "time": "20:35 WIB",
-            "text": "Scan 20:35 (125 koin): G1 PASS QEPE/JOB/Pois/Jesus + LIMIT Suzy/BRUH/QI. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QEPE/JOB/QI sudah ada limit aktif (dedupe), Pois/Jesus/Suzy/BRUH tidak ada slot; QEPE/Pois/Jesus sudah naik +452-1948% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL (RPC)."
-        },
-        {
-            "time": "21:03 WIB",
-            "text": "FILL + SL: limit QEPE @ $0.00146 TERISI 20:46 WIB (avg entry $0.001456, 0,1109 SOL, 5.042,14 token) lalu SL AutoSell KENA 20:55 WIB (jual ~$0.00102, terima 0,0776 SOL) — net -0,0399 SOL. Tally live 0W/1L, n=1. Saldo 0,10237088->0,102370311 SOL (RPC + panel cocok). Limit JOB/QI sudah tidak aktif lagi (terverifikasi menu Limit Orders 21:03 kosong). Rugi hari ini -0,0399 SOL, sisa headroom stop harian -0,05 SOL tinggal -0,0101 SOL; saldo < ukuran entry 0,11 SOL jadi TIDAK ADA order baru. Scan 20:44: G1 PASS QEPE/JOB/Pois + LIMIT Suzy/BRUH/QI — tidak ada yang dipasang (QEPE baru kalah, JOB/Pois/BRUH/Suzy/QI tidak ada slot/dana)."
-        },
-        {
-            "time": "21:15 WIB",
-            "text": "Scan 21:07 (127 koin): G1 PASS QEPE/Pois/QI + LIMIT Suzy/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk ~21:10; rugi hari ini -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Menu Limit Orders Trojan kosong, Positions kosong, tidak ada fill. Live trading BERHENTI sampai ada dana baru."
-        },
-        {
-            "time": "21:27 WIB",
-            "text": "Scan 21:19 (126 koin): G1 PASS Pois/Jesus + LIMIT Suzy/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk; rugi hari ini -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL (satu trade kalah -0,0275 SOL akan tembus stop). Menu Limit Orders Trojan kosong, Positions kosong, tidak ada fill. Live trading BERHENTI sampai ada dana baru."
-        }
-    ],
-    "mode": "LIVE",
-    "pending_limits": [],
-    "positions_open": [],
-    "tally": {
-        "ev_pct": -36.0,
-        "losses": 1,
-        "n": 1,
-        "open": 0,
-        "win_rate": 0.0,
-        "wins": 0
-    },
-    "trades": [
-        {
-            "symbol": "QEPE",
-            "mint": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
-            "entry": 0.001456,
-            "entry_sol": 0.1109,
-            "exit": 0.00102,
-            "exit_sol_gross": 0.077612199,
-            "net_sol": -0.039900569,
-            "result": "LOSS",
-            "tp": 0.00182,
-            "sl": 0.001092,
-            "filled_at_wib": "4 Des 20:46 WIB",
-            "sold_at_wib": "4 Des 20:55 WIB",
-            "buy_tx": "6HjT54oFQDQvFbC87oioYzhqHRQSMmsVAXyZz5KQfZ2XTVVtWGkb7CkvhfjsgJsCemNyvsKKJ2KKqT4eumszdbz",
-            "sell_tx": "5vqqsV1FectYgvkUzToZPEnUqL1xL7YGM3TMaocEPfADrgUNjzBdT14TpjVUqFhW2TX5N9ScW3DTm8p7RZbLeviJ",
-            "exit_reason": "SL AutoSell kena (harga turun ke ~$0.00102, di bawah SL $0.001092; trigger SL $0.001083)",
-            "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
-        }
-    ],
-    "updated_at_utc": "2026-12-04T14:27:55.990454+00:00",
-    "updated_at_wib": "04 Dec 2026 21:27 WIB",
-    "wallet_sol": "3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb"
+ "balance_sol": 0,
+ "capital_sol": 0.14,
+ "config": {
+  "autosell": "AKTIF",
+  "autosell_expire_days": 1,
+  "autosell_sl": "-25% 100%",
+  "autosell_slippage_pct": 15,
+  "autosell_tp": "+25% 100%",
+  "daily_stop_sol": -0.05,
+  "entry_sol": 0.11,
+  "executor": "Trojan (tanpa Jupiter)",
+  "gas": "Eco",
+  "max_positions": 1,
+  "pattern": "Tiga Sentuhan",
+  "pattern_detail": "Support disentuh ≥3x, bounce + FVG",
+  "priority_fee_sol": 0.0006,
+  "sl_pct": -25,
+  "tip_sol": 0.0006,
+  "tp_pct": 25
+ },
+ "log": [
+  {
+   "text": "Dashboard pindah ke mode LIVE — tally mulai dari nol. Modal live 0,14 SOL, entry 0,11 SOL/trade, pola Tiga Sentuhan, TP/SL ±25%.",
+   "time": "18:55 WIB"
+  },
+  {
+   "text": "Setup Trojan selesai: wallet baru 3r99…YJb, gas Eco (priority 0,0006 + tip 0,0006 SOL), AutoSell Profile 1 AKTIF (TP +25% 100%, SL -25% 100%, slippage 15%, expire 1 hari).",
+   "time": "18:42 WIB"
+  },
+  {
+   "text": "Dana masuk: 0,14227088 SOL dari Fauzi terverifikasi on-chain (tx 543CMBUEg3omszLAey9g…, finalized). Modal live 0,14 SOL siap — trading jalan begitu ada setup Tiga Sentuhan.",
+   "time": "18:56 WIB"
+  },
+  {
+   "time": "19:18 WIB",
+   "text": "Scan universe dilebarin (121 koin: DexScreener halaman 1 + trending + top volume). 2 sinyal G1 (Jesus, QI) TIDAK dibeli market — keduanya sudah naik +1400% dalam 24 jam, ngejar puncak. 3 limit buy dipasang di Trojan: JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094 — masing-masing 0,11 SOL, TP/SL ±25% via AutoSell, kedaluwarsa 12 jam."
+  },
+  {
+   "time": "19:14 WIB",
+   "text": "Scan 19:14 (120 koin): G1 PASS QEPE/Jesus/QI + LIMIT QI/JOB/CLAUDIA. Tidak ada limit baru — 3 limit aktif sudah penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan) dan Jesus/QI/QEPE sudah naik +1300-1900% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL."
+  },
+  {
+   "time": "19:29 WIB",
+   "text": "Scan 19:29 (121 koin): G1 PASS QEPE/Jesus/QI + LIMIT QI/JOB/Pois. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QI/JOB sudah ada limit aktif (dedupe), Pois tidak ada slot; Jesus/QI/QEPE sudah naik +1300-2000% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL."
+  },
+  {
+   "time": "19:44 WIB",
+   "text": "Scan 19:44 (123 koin): G1 PASS QEPE + LIMIT QI/JOB/Jesus. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QEPE/QI/JOB sudah ada limit aktif (dedupe), Jesus tidak ada slot; QEPE sudah naik +1739% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL (RPC)."
+  },
+  {
+   "time": "20:10 WIB",
+   "text": "Scan 20:10 (125 koin): G1 PASS QEPE/Pois/QI + LIMIT BRUH/QI/JOB. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QEPE/QI/JOB sudah ada limit aktif (dedupe), Pois/BRUH tidak ada slot; QEPE/Pois/QI sudah naik +412-1961% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL (panel Trojan 0,142 SOL; cek RPC langsung gagal — proxy timeout)."
+  },
+  {
+   "time": "20:35 WIB",
+   "text": "Scan 20:35 (125 koin): G1 PASS QEPE/JOB/Pois/Jesus + LIMIT Suzy/BRUH/QI. Tidak ada limit baru — 3 slot penuh (JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094, terverifikasi di menu Limit Orders Trojan); QEPE/JOB/QI sudah ada limit aktif (dedupe), Pois/Jesus/Suzy/BRUH tidak ada slot; QEPE/Pois/Jesus sudah naik +452-1948% h24, bukan dibeli market. Posisi: 0, tidak ada fill. Saldo tetap 0,14227088 SOL (RPC)."
+  },
+  {
+   "time": "21:03 WIB",
+   "text": "FILL + SL: limit QEPE @ $0.00146 TERISI 20:46 WIB (avg entry $0.001456, 0,1109 SOL, 5.042,14 token) lalu SL AutoSell KENA 20:55 WIB (jual ~$0.00102, terima 0,0776 SOL) — net -0,0399 SOL. Tally live 0W/1L, n=1. Saldo 0,10237088->0,102370311 SOL (RPC + panel cocok). Limit JOB/QI sudah tidak aktif lagi (terverifikasi menu Limit Orders 21:03 kosong). Rugi hari ini -0,0399 SOL, sisa headroom stop harian -0,05 SOL tinggal -0,0101 SOL; saldo < ukuran entry 0,11 SOL jadi TIDAK ADA order baru. Scan 20:44: G1 PASS QEPE/JOB/Pois + LIMIT Suzy/BRUH/QI — tidak ada yang dipasang (QEPE baru kalah, JOB/Pois/BRUH/Suzy/QI tidak ada slot/dana)."
+  },
+  {
+   "time": "21:15 WIB",
+   "text": "Scan 21:07 (127 koin): G1 PASS QEPE/Pois/QI + LIMIT Suzy/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk ~21:10; rugi hari ini -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Menu Limit Orders Trojan kosong, Positions kosong, tidak ada fill. Live trading BERHENTI sampai ada dana baru."
+  },
+  {
+   "time": "21:27 WIB",
+   "text": "Scan 21:19 (126 koin): G1 PASS Pois/Jesus + LIMIT Suzy/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk; rugi hari ini -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL (satu trade kalah -0,0275 SOL akan tembus stop). Menu Limit Orders Trojan kosong, Positions kosong, tidak ada fill. Live trading BERHENTI sampai ada dana baru."
+  },
+  {
+   "time": "21:39 WIB",
+   "text": "Scan 21:29 (125 koin): G1 PASS Pois/Jesus/mihao/QI + LIMIT Suzy/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk; rugi hari ini -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL (satu trade kalah -0,0275 SOL akan tembus stop). Menu Limit Orders Trojan kosong, Positions kosong, tidak ada fill. Live trading BERHENTI sampai ada dana baru."
+  }
+ ],
+ "mode": "LIVE",
+ "pending_limits": [],
+ "positions_open": [],
+ "tally": {
+  "ev_pct": -36.0,
+  "losses": 1,
+  "n": 1,
+  "open": 0,
+  "win_rate": 0.0,
+  "wins": 0
+ },
+ "trades": [
+  {
+   "symbol": "QEPE",
+   "mint": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
+   "entry": 0.001456,
+   "entry_sol": 0.1109,
+   "exit": 0.00102,
+   "exit_sol_gross": 0.077612199,
+   "net_sol": -0.039900569,
+   "result": "LOSS",
+   "tp": 0.00182,
+   "sl": 0.001092,
+   "filled_at_wib": "4 Des 20:46 WIB",
+   "sold_at_wib": "4 Des 20:55 WIB",
+   "buy_tx": "6HjT54oFQDQvFbC87oioYzhqHRQSMmsVAXyZz5KQfZ2XTVVtWGkb7CkvhfjsgJsCemNyvsKKJ2KKqT4eumszdbz",
+   "sell_tx": "5vqqsV1FectYgvkUzToZPEnUqL1xL7YGM3TMaocEPfADrgUNjzBdT14TpjVUqFhW2TX5N9ScW3DTm8p7RZbLeviJ",
+   "exit_reason": "SL AutoSell kena (harga turun ke ~$0.00102, di bawah SL $0.001092; trigger SL $0.001083)",
+   "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
+  }
+ ],
+ "updated_at_utc": "2026-12-04T14:39:20Z",
+ "updated_at_wib": "2026-12-04 21:39 WIB",
+ "wallet_sol": "3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb"
 }

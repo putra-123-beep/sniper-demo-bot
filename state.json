@@ -1,1 +1,95 @@
-{"balance_sol":0.14227088,"capital_sol":0.14,"config":{"autosell":"AKTIF","autosell_expire_days":1,"autosell_sl":"-25% 100%","autosell_slippage_pct":15,"autosell_tp":"+25% 100%","daily_stop_sol":-0.05,"entry_sol":0.11,"executor":"Trojan (tanpa Jupiter)","gas":"Eco","max_positions":1,"pattern":"Tiga Sentuhan","pattern_detail":"Support disentuh ≥3x, bounce + FVG","priority_fee_sol":0.0006,"sl_pct":-25,"tip_sol":0.0006,"tp_pct":25},"log":[{"text":"Dashboard pindah ke mode LIVE — tally mulai dari nol. Modal live 0,14 SOL, entry 0,11 SOL/trade, pola Tiga Sentuhan, TP/SL ±25%.","time":"18:55 WIB"},{"text":"Setup Trojan selesai: wallet baru 3r99…YJb, gas Eco (priority 0,0006 + tip 0,0006 SOL), AutoSell Profile 1 AKTIF (TP +25% 100%, SL -25% 100%, slippage 15%, expire 1 hari).","time":"18:42 WIB"},{"text":"Dana masuk: 0,14227088 SOL dari Fauzi terverifikasi on-chain (tx 543CMBUEg3omszLAey9g…, finalized). Modal live 0,14 SOL siap — trading jalan begitu ada setup Tiga Sentuhan.","time":"18:56 WIB"}],"mode":"LIVE","pending_limits":[],"positions_open":[],"tally":{"ev_pct":null,"losses":0,"n":0,"open":0,"win_rate":null,"wins":0},"trades":[],"updated_at_utc":"2026-12-04T11:56:10+00:00","updated_at_wib":"2026-12-04 18:56 WIB","wallet_sol":"3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb"}
+{
+ "balance_sol": 0.14227088,
+ "capital_sol": 0.14,
+ "config": {
+  "autosell": "AKTIF",
+  "autosell_expire_days": 1,
+  "autosell_sl": "-25% 100%",
+  "autosell_slippage_pct": 15,
+  "autosell_tp": "+25% 100%",
+  "daily_stop_sol": -0.05,
+  "entry_sol": 0.11,
+  "executor": "Trojan (tanpa Jupiter)",
+  "gas": "Eco",
+  "max_positions": 1,
+  "pattern": "Tiga Sentuhan",
+  "pattern_detail": "Support disentuh \u22653x, bounce + FVG",
+  "priority_fee_sol": 0.0006,
+  "sl_pct": -25,
+  "tip_sol": 0.0006,
+  "tp_pct": 25
+ },
+ "log": [
+  {
+   "text": "Dashboard pindah ke mode LIVE \u2014 tally mulai dari nol. Modal live 0,14 SOL, entry 0,11 SOL/trade, pola Tiga Sentuhan, TP/SL \u00b125%.",
+   "time": "18:55 WIB"
+  },
+  {
+   "text": "Setup Trojan selesai: wallet baru 3r99\u2026YJb, gas Eco (priority 0,0006 + tip 0,0006 SOL), AutoSell Profile 1 AKTIF (TP +25% 100%, SL -25% 100%, slippage 15%, expire 1 hari).",
+   "time": "18:42 WIB"
+  },
+  {
+   "text": "Dana masuk: 0,14227088 SOL dari Fauzi terverifikasi on-chain (tx 543CMBUEg3omszLAey9g\u2026, finalized). Modal live 0,14 SOL siap \u2014 trading jalan begitu ada setup Tiga Sentuhan.",
+   "time": "18:56 WIB"
+  },
+  {
+   "time": "19:18 WIB",
+   "text": "Scan universe dilebarin (121 koin: DexScreener halaman 1 + trending + top volume). 2 sinyal G1 (Jesus, QI) TIDAK dibeli market \u2014 keduanya sudah naik +1400% dalam 24 jam, ngejar puncak. 3 limit buy dipasang di Trojan: JOB @ $0.0042, QEPE @ $0.00146, QI @ $0.00094 \u2014 masing-masing 0,11 SOL, TP/SL \u00b125% via AutoSell, kedaluwarsa 12 jam."
+  }
+ ],
+ "mode": "LIVE",
+ "pending_limits": [
+  {
+   "symbol": "JOB",
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "entry_limit": 0.0042,
+   "price_at_scan": 0.005597,
+   "tp": 0.00525,
+   "sl": 0.00315,
+   "size_sol": 0.11,
+   "trojan_order_id": "5af95fea3dd44bdf89904194597da0d1",
+   "placed_at_wib": "4 Des 19:13 WIB",
+   "expires_at": "5 Des 07:13 WIB",
+   "source": "live-scan (GeckoTerminal top volume + DexScreener)"
+  },
+  {
+   "symbol": "QEPE",
+   "mint": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
+   "entry_limit": 0.00146,
+   "price_at_scan": 0.001949,
+   "tp": 0.00183,
+   "sl": 0.0011,
+   "size_sol": 0.11,
+   "trojan_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6",
+   "placed_at_wib": "4 Des 19:16 WIB",
+   "expires_at": "5 Des 07:16 WIB",
+   "source": "live-scan (GeckoTerminal top volume + DexScreener)"
+  },
+  {
+   "symbol": "QI",
+   "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+   "entry_limit": 0.00094,
+   "price_at_scan": 0.001255,
+   "tp": 0.00118,
+   "sl": 0.00071,
+   "size_sol": 0.11,
+   "trojan_order_id": "c480ec8af0c5443ca366ea2081438029",
+   "placed_at_wib": "4 Des 19:17 WIB",
+   "expires_at": "5 Des 07:17 WIB",
+   "source": "live-scan (GeckoTerminal top volume + DexScreener)"
+  }
+ ],
+ "positions_open": [],
+ "tally": {
+  "ev_pct": null,
+  "losses": 0,
+  "n": 0,
+  "open": 0,
+  "win_rate": null,
+  "wins": 0
+ },
+ "trades": [],
+ "updated_at_utc": "2026-12-04T12:18:46.747904+00:00",
+ "updated_at_wib": "04 Dec 2026 19:18 WIB",
+ "wallet_sol": "3r99KesR9s6wNNg3zu4hnRe9f52DNJ6mwJgheCQdwYJb"
+}

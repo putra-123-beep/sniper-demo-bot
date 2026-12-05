@@ -227,6 +227,10 @@
   {
    "time": "04:28 WIB",
    "text": "Scan 04:14 (131 koin, selesai setelah 2x timeout 170/280 dtk lalu rerun 335 dtk): G1 PASS P=U55Y/XMAS/P=NIS/NIO + LIMIT QXM/QI/CLAUDIA. TIDAK ADA order baru \u2014 rugi hari ini -0,075085 SOL (QI -0,040484 + P=NIS -0,034601) TEMBUS stop harian -0,05, saldo 0,088120010 SOL (RPC mainnet-beta slot 477928576 + panel Trojan 0,088 SOL) di bawah size 0,11. Limit beli QUANTONK $0,0004462 (0,11 SOL) masih PENDING belum terisi (terverifikasi menu Limit Orders Trojan, expire panel 12/6/2026 7:55:53 AM), posisi kosong (menu Positions), tidak ada fill. Tally n=3 (0W/3L). (Feed latest-pairs DexScreener gagal \u2014 balasan HTML, universe tetap 131 via Gecko + profiles/boosts.)"
+  },
+  {
+   "time": "04:36 WIB",
+   "text": "Scan 04:29 (132 koin): G1 PASS P=U55Y/XMAS/P=NIS/NIO + LIMIT QXM/QI/CLAUDIA. TIDAK ADA order baru \u2014 rugi hari ini -0,075085 SOL (QI -0,040484 + P=NIS -0,034601) TEMBUS stop harian -0,05, saldo 0,08812001 SOL (RPC mainnet-beta slot 477930821 + panel Trojan 0,088 SOL) di bawah size 0,11. Limit beli QUANTONK $0,0004462 (0,11 SOL) masih PENDING belum terisi (menu Limit Orders Trojan, expire panel 12/6/2026 7:55:53 AM), posisi kosong (menu Positions), tidak ada fill. Tally n=3 (0W/3L). (Feed latest-pairs DexScreener gagal \u2014 balasan HTML, universe tetap 132 via Gecko + profiles/boosts.)"
   }
  ],
  "mode": "LIVE",
@@ -306,8 +310,8 @@
    "exit_reason": "SL AutoSell kena 03:53:19 WIB (sell tx on-chain, 9.449,34 token -> 0, balik +0,079681037 SOL; entry cost on-chain 0,114281845 SOL)"
   }
  ],
- "updated_at_utc": "2026-12-05T21:28:20.072637+00:00",
- "updated_at_wib": "2026-12-06 04:28 WIB",
+ "updated_at_utc": "2026-12-05T21:36:28.380493+00:00",
+ "updated_at_wib": "2026-12-06 04:36 WIB",
  "wallet_sol": 0.08812001,
  "open_position": null
 }

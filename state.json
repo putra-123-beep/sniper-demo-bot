@@ -183,6 +183,10 @@
         {
             "time": "01:37 WIB",
             "text": "Scan 01:29 (120 koin): G1 PASS P=U55Y/XMAS/QAURA/QBTC + LIMIT P=NIS/Jesus/QI. TIDAK ADA order baru — posisi QI masih OPEN (entry $0,002454, harga $0,002197, PNL SOL -13,69% / -0,0152 SOL, TP $0,003052 / SL $0,001831, 4 order jual AutoSell aktif, expire 6 Des 15:57) dan saldo wallet Trojan 0,049311012 SOL (RPC mainnet-beta slot 477880279 + publicnode slot 477880283 + panel Trojan 0,049 SOL) di bawah entry 0,11 SOL. Menu Limit Orders Trojan: hanya 4 sell QI, TIDAK ADA limit beli aktif — tidak ada fill. Rugi 4 Des -0,0399 SOL (QEPE SL 20:55); 5 Des belum ada trade yang resolve. (Feed latest-pairs DexScreener gagal, universe tetap 120 via Gecko + profiles/boosts.)"
+        },
+        {
+            "time": "01:51 WIB",
+            "text": "Scan 01:44 (121 koin): G1 PASS XMAS/QI/QBTC + LIMIT P=U55Y/P=NIS/Jesus. TIDAK ADA order baru — posisi QI masih OPEN (entry $0,002454, harga $0,002395, PNL SOL -5,71% / -0,0064 SOL, TP $0,003052 / SL $0,001831, 4 order jual AutoSell aktif, expire 6 Des 15:57) dan saldo wallet Trojan 0,049311012 SOL (RPC mainnet-beta slot 477882761 + panel Trojan 0,049 SOL) di bawah entry 0,11 SOL. Menu Limit Orders Trojan: hanya 4 sell QI, TIDAK ADA limit beli aktif — tidak ada fill. QI sendiri muncul lagi sebagai G1 PASS tapi sudah dipegang (dedupe). Rugi 4 Des -0,0399 SOL (QEPE SL 20:55); 5 Des belum ada trade yang resolve. Live trading BERHENTI sampai posisi QI resolve / ada dana baru. (Feed latest-pairs DexScreener gagal — balasan HTML, universe tetap 121 via Gecko + profiles/boosts; scan selesai 01:51 WIB setelah ~7 mnt.)"
         }
     ],
     "mode": "LIVE",
@@ -229,8 +233,8 @@
             "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
         }
     ],
-    "updated_at_utc": "2026-12-05T18:38:32Z",
-    "updated_at_wib": "2026-12-06 01:37 WIB",
+    "updated_at_utc": "2026-12-05T18:51:39Z",
+    "updated_at_wib": "2026-12-06 01:51 WIB",
     "wallet_sol": 0.049311012,
     "open_position": {
         "symbol": "QI",

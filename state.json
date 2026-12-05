@@ -215,6 +215,10 @@
     {
       "time": "03:35 WIB",
       "text": "Scan 03:29 (129 koin): G1 PASS P=U55Y/P=NIS/TROLL/QI/QAURA + LIMIT XMAS/Jesus/QI. TIDAK ADA order baru — posisi P=NIS masih OPEN (entry $0,0006577, harga Trojan $0,0006349 PNL SOL -4,45% / scan $0,000648, TP $0,0008144 / SL $0,0004886, 4 order jual AutoSell aktif) + limit beli QUANTONK $0,0004462 masih PENDING belum terisi (terverifikasi menu Limit Orders + Positions Trojan) + saldo di bawah entry 0,11 SOL. Aturan 1 posisi max. Saldo wallet Trojan 0.008438973 SOL (RPC mainnet-beta slot 477912796 + panel 0,008 SOL). Rugi hari ini -0,0405 SOL (QI SL), belum kena stop -0,05. Tally n=2 (0W/2L). (Feed latest-pairs DexScreener gagal — balasan HTML, universe tetap 129 via Gecko + profiles/boosts.)"
+    },
+    {
+      "time": "03:51 WIB",
+      "text": "Scan 03:44 (130 koin): G1 PASS P=U55Y/XMAS/P=NIS/QI/TROLL/JOB + LIMIT Jesus/CLAUDIA/STONK. TIDAK ADA order baru — posisi P=NIS masih OPEN (entry $0,0006577, harga Trojan $0,0005027 PNL SOL -24,01% / scan $0,0005197, TP $0,0008144 / SL $0,0004886, 4 order jual AutoSell aktif) + limit beli QUANTONK $0,0004462 masih PENDING belum terisi (terverifikasi menu Limit Orders + Positions Trojan) + saldo di bawah entry 0,11 SOL. Aturan 1 posisi max. Saldo wallet Trojan 0.008438973 SOL (RPC mainnet-beta slot 477918329 + panel 0,008 SOL). Rugi hari ini -0,0405 SOL (QI SL), belum kena stop -0,05. Tally n=2 (0W/2L). (Feed latest-pairs DexScreener gagal — balasan HTML, universe tetap 130 via Gecko + profiles/boosts.)"
     }
   ],
   "mode": "LIVE",
@@ -290,8 +294,8 @@
       "exit_reason": "SL AutoSell kena 02:38:55 WIB (trigger $0.001831, harga saat jual $0.001742, -31,88% QI/SOL menurut Trojan)"
     }
   ],
-  "updated_at_utc": "2026-12-05T20:35:57.957825+00:00",
-  "updated_at_wib": "2026-12-06 03:35 WIB",
+  "updated_at_utc": "2026-12-05T20:51:56.579640+00:00",
+  "updated_at_wib": "2026-12-06 03:51 WIB",
   "wallet_sol": 0.008438973,
   "open_position": {
     "symbol": "P=NIS",

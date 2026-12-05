@@ -195,6 +195,10 @@
   {
    "time": "08:22 WIB",
    "text": "Scan 08:14 (135 koin): G1 PASS Pois/QI/Suzy + LIMIT QI/Jesus/STONK. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta value 0 lamports + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. Pois +33,4% h24, QI +2871% h24, Suzy +461% h24 — bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 135 via Gecko + profiles/boosts.)"
+  },
+  {
+   "time": "08:36 WIB",
+   "text": "Scan 08:29 (120 koin): G1 PASS Suzy + LIMIT QI/Pois/Jesus. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta value 0 lamports + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55). Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. Suzy reversal h1 +17,5% / h24 +528% — bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal non-JSON, universe tetap 120 via Gecko + profiles/boosts.)"
   }
  ],
  "mode": "LIVE",
@@ -228,8 +232,8 @@
    "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
   }
  ],
- "updated_at_utc": "2026-12-05T01:22:00Z",
- "updated_at_wib": "08:22 WIB",
+ "updated_at_utc": "2026-12-05T01:36:00Z",
+ "updated_at_wib": "08:36 WIB",
  "wallet_sol": 0,
  "open_position": null
 }

@@ -179,6 +179,10 @@
     {
       "time": "07:14 WIB",
       "text": "Scan 07:14 (134 koin): G1 PASS mihao/SI/NIO/CATE + LIMIT Seg/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk; rugi hari ini -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Menu Limit Orders Trojan kosong, Positions kosong, tidak ada fill. Live trading BERHENTI sampai ada dana baru."
+    },
+    {
+      "time": "07:37 WIB",
+      "text": "Scan 07:29 (134 koin): G1 PASS QI/mihao/NIO + LIMIT Seg/BRUH/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC + panel Trojan), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55). Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. QI PASS h24 +2868% — ngejar puncak, bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener gagal, universe tetap 134 via Gecko + profiles/boosts.)"
     }
   ],
   "mode": "LIVE",
@@ -212,7 +216,7 @@
       "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
     }
   ],
-  "updated_at_utc": "2026-12-05T00:07:56Z",
-  "updated_at_wib": "07:07 WIB",
+  "updated_at_utc": "2026-12-05T00:37:00Z",
+  "updated_at_wib": "07:37 WIB",
   "wallet_sol": 0
 }

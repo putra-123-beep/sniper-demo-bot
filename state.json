@@ -355,6 +355,10 @@
   {
    "time": "18:36 WIB",
    "text": "Scan 18:29 (124 koin): G1 PASS Jesus/QI/QAURA + LIMIT XMAS/Pois/QI. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta slot 477761106 value 0 lamports + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk 4 Des; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), 5 Des belum ada trade. Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 124 via Gecko + profiles/boosts.)"
+  },
+  {
+   "time": "18:52 WIB",
+   "text": "Scan 18:44 (123 koin): G1 PASS QI/mihao/Suzy/QAURA + LIMIT XMAS/Jesus/Pois. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta slot 477766796 value 0 lamports + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk 4 Des; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), 5 Des belum ada trade. Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs Dexscreener sempat gagal, universe tetap 123 via Gecko + profiles/boosts.)"
   }
  ],
  "mode": "LIVE",
@@ -388,8 +392,8 @@
    "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
   }
  ],
- "updated_at_utc": "2026-12-05T11:36:16Z",
- "updated_at_wib": "2026-12-05 18:36 WIB",
+ "updated_at_utc": "2026-12-05T11:52:00Z",
+ "updated_at_wib": "2026-12-05 18:52 WIB",
  "wallet_sol": 0,
  "open_position": null
 }

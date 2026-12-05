@@ -311,6 +311,10 @@
   {
    "time": "15:52 WIB",
    "text": "Scan 15:44 (131 koin): G1 PASS QBTC/Jesus/P=NIS/QI/SI/Suzy + LIMIT XMAS/QI/Pois. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta value 0 lamports, slot 477716201 + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk 4 Des; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), 5 Des belum ada trade. Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. QBTC pullback h1 -16,1% / h24 +723%; Jesus +68,8% h24; P=NIS +2188% h24; QI +50,8% h24; SI -1,5% h24; Suzy +503% h24 — bukan dibeli market (saldo 0). Catatan: QI LIMIT mint beda (8TiMkgvs) dari QI G1 (9xtn8md2). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener gagal, universe tetap 131 via Gecko + profiles/boosts.)"
+  },
+  {
+   "time": "16:07 WIB",
+   "text": "Scan 15:59 (130 koin): G1 PASS Jesus/QI/SI/Suzy + LIMIT XMAS/QI/Pois. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta value 0 lamports, slot 477719024 + 0 token account + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk 4 Des; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), 5 Des belum ada trade. Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. Jesus +26,1% h24; QI +62,6% h24; Suzy +477% h24 — bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 130 via Gecko + profiles/boosts; scan selesai 16:06 WIB setelah ~7 mnt.)"
   }
  ],
  "mode": "LIVE",
@@ -344,8 +348,8 @@
    "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
   }
  ],
- "updated_at_utc": "2026-12-05T08:52:46Z",
- "updated_at_wib": "2026-12-05 15:52 WIB",
+ "updated_at_utc": "2026-12-05T09:07:18Z",
+ "updated_at_wib": "2026-12-05 16:07 WIB",
  "wallet_sol": 0,
  "open_position": null
 }

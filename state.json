@@ -251,6 +251,10 @@
     {
       "time": "11:51 WIB",
       "text": "Scan 11:44 (132 koin): G1 PASS P=NIS/Jesus/TROLL/NIO/JOB + LIMIT QAURA/QI/Pois. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC 2 endpoint + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), 5 Des belum ada trade. Limit Orders + Positions Trojan kosong, tidak ada fill. P=NIS/Jesus sudah naik +2432%/+2460% h24 — bukan dibeli market. Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener gagal, universe tetap 132 via Gecko + profiles/boosts.)"
+    },
+    {
+      "time": "12:07 WIB",
+      "text": "Scan 11:59 (132 koin): G1 PASS P=NIS/FIONA/NIO/JOB + LIMIT QAURA/QI/Jesus. TIDAK ADA order baru — saldo wallet Trojan 0 SOL (terverifikasi RPC mainnet-beta, value 0 lamports + panel Trojan 0 SOL), dana sudah dipindah Fauzi ke H1uk; rugi 4 Des -0,0399 SOL (QEPE SL 20:55), headroom stop harian tinggal -0,0101 SOL. Limit Orders + Positions Trojan kosong (terverifikasi menu Trojan), tidak ada fill. P=NIS +2206% h24, QAURA +2935% h24, Jesus +2674% h24 — bukan dibeli market (saldo 0). Live trading BERHENTI sampai ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 132 via profiles/boosts + Gecko.)"
     }
   ],
   "mode": "LIVE",

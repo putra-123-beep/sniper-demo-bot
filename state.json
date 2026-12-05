@@ -179,6 +179,10 @@
         {
             "time": "01:23 WIB",
             "text": "Scan 01:14 (120 koin): G1 PASS P=U55Y/XMAS/P=NIS/Jesus/QAURA/QBTC + LIMIT QI/Pois/CLAUDIA. TIDAK ADA order baru — posisi QI masih OPEN (entry $0,002454, harga $0,002135, PNL SOL -17,20% / -0,0191 SOL, TP $0,003052 / SL $0,001831, 4 order jual AutoSell aktif, expire 6 Des 15:57). Menu Limit Orders Trojan: hanya 4 sell QI, TIDAK ADA limit beli aktif — P=NIS ($0,0007519) sudah hilang sejak 01:10 (ter-trigger lalu gagal, saldo kurang), XMAS juga sudah hilang; tidak ada posisi baru, tidak ada fill. Saldo wallet Trojan 0,049311012 SOL (RPC mainnet-beta slot 477876212 + panel Trojan 0,049 SOL) di bawah entry 0,11 SOL. Rugi tercatat -0,0399 SOL (QEPE SL 4 Des 20:55); 5 Des belum ada trade resolve. Live trading tetap berhenti sampai QI tutup / ada dana baru. (Feed latest-pairs DexScreener sempat gagal, universe tetap 120 via Gecko + profiles/boosts.)"
+        },
+        {
+            "time": "01:37 WIB",
+            "text": "Scan 01:29 (120 koin): G1 PASS P=U55Y/XMAS/QAURA/QBTC + LIMIT P=NIS/Jesus/QI. TIDAK ADA order baru — posisi QI masih OPEN (entry $0,002454, harga $0,002197, PNL SOL -13,69% / -0,0152 SOL, TP $0,003052 / SL $0,001831, 4 order jual AutoSell aktif, expire 6 Des 15:57) dan saldo wallet Trojan 0,049311012 SOL (RPC mainnet-beta slot 477880279 + publicnode slot 477880283 + panel Trojan 0,049 SOL) di bawah entry 0,11 SOL. Menu Limit Orders Trojan: hanya 4 sell QI, TIDAK ADA limit beli aktif — tidak ada fill. Rugi 4 Des -0,0399 SOL (QEPE SL 20:55); 5 Des belum ada trade yang resolve. (Feed latest-pairs DexScreener gagal, universe tetap 120 via Gecko + profiles/boosts.)"
         }
     ],
     "mode": "LIVE",
@@ -225,8 +229,8 @@
             "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
         }
     ],
-    "updated_at_utc": "2026-12-05T18:23:21Z",
-    "updated_at_wib": "2026-12-06 01:23 WIB",
+    "updated_at_utc": "2026-12-05T18:38:32Z",
+    "updated_at_wib": "2026-12-06 01:37 WIB",
     "wallet_sol": 0.049311012,
     "open_position": {
         "symbol": "QI",

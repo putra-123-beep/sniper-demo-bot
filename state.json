@@ -447,22 +447,14 @@
     {
       "time": "00:51 WIB",
       "text": "Scan 00:44 (119 koin): G1 PASS P=NIS/Jesus/QAURA/QBTC + LIMIT P=U55Y/XMAS/QI(mint lain). TIDAK ADA order baru — posisi QI masih OPEN (entry $0,002454, harga $0,002353, PNL SOL -9,74% / -0,0108 SOL, TP $0,003052 / SL $0,001831, 4 order jual AutoSell aktif) dan saldo wallet Trojan 0,049311012 SOL (RPC mainnet-beta slot 477867697 + panel Trojan 0,049 SOL) di bawah entry 0,11 SOL. Limit beli P=NIS ($0,0007519, expire 6 Des 04:12) masih aktif, belum terisi (harga kini $0,001003). P=NIS dedupe (limit sudah aktif) + kini G1 PASS tapi tidak dibeli market (posisi open + saldo kurang). QI(mint lain) dedupe simbol. XMAS/P=U55Y tidak dipasang (saldo kurang + posisi open). Tidak ada fill. Rugi 4 Des -0,0399 SOL; 5 Des belum ada trade resolve. (Feed latest-pairs DexScreener gagal, universe tetap 119 via Gecko + profiles/boosts.)"
+    },
+    {
+      "time": "01:10 WIB",
+      "text": "Scan 00:59 (118 koin): G1 PASS XMAS/P=NIS/Jesus/QAURA/QBTC + LIMIT P=U55Y/QI/Pois. TIDAK ADA order baru — posisi QI masih OPEN (entry $0,002454, harga $0,002262, PNL SOL -12,57% / -0,014 SOL, TP $0,003052 / SL $0,001831, 4 order jual AutoSell aktif) dan saldo wallet Trojan 0,049311012 SOL (RPC mainnet-beta + publicnode, slot 477872150/477872153; panel Trojan 0,049 SOL) di bawah entry 0,11 SOL. Limit beli P=NIS ($0,0007519, expire 6 Des 04:12) HILANG dari menu Limit Orders — kemungkinan ter-trigger (harga turun $0,001003 → $0,0008268) lalu gagal karena saldo 0,049 < 0,11 SOL; tidak ada posisi P=NIS, saldo tidak berubah (pola sama seperti XMAS 00:06). P=NIS dihapus dari pending_limits. Tidak ada fill. Rugi 4 Des -0,0399 SOL; 5 Des belum ada trade live yang resolve. Tally tetap n=1 (0W/1L). (Feed latest-pairs DexScreener gagal, universe tetap 118 via Gecko + profiles/boosts.)"
     }
   ],
   "mode": "LIVE",
-  "pending_limits": [
-    {
-      "symbol": "P=NIS",
-      "mint": "8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump",
-      "entry": 0.0007519,
-      "entry_sol": 0.11,
-      "tp": 0.000939875,
-      "sl": 0.000563925,
-      "placed_at_wib": "5 Des 23:12 WIB",
-      "expires": "6 Des 04:12 WIB",
-      "status": "QUEUED-NEXT"
-    }
-  ],
+  "pending_limits": [],
   "positions_open": [
     {
       "symbol": "QI",
@@ -505,8 +497,8 @@
       "trojan_buy_order_id": "b49b661b6bee4b1cb64d2e6c4bb80ca6"
     }
   ],
-  "updated_at_utc": "2026-12-05T17:51:00Z",
-  "updated_at_wib": "2026-12-06 00:51 WIB",
+  "updated_at_utc": "2026-12-05T18:10:30Z",
+  "updated_at_wib": "2026-12-06 01:10 WIB",
   "wallet_sol": 0.049311012,
   "open_position": {
     "symbol": "QI",
